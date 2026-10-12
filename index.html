@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<title>繽紛樂 v161</title>
-<meta property="og:title" content="繽紛樂 v161">
+<title>繽紛樂 v162</title>
+<meta property="og:title" content="繽紛樂 v162">
 <meta name="google" content="notranslate">
 <meta property="og:description" content="VIVID BLAST 繽紛樂 放方塊・消整排・看花開！台灣獨立製作">
 <meta property="og:type" content="website">
@@ -1309,7 +1309,7 @@
   <!-- ★ v112 SVG 選單容器：內容由 buildMenuSVG() 以座標繪製 -->
   <div id="menuSvgHost"></div>
 
-  <div class="footer-note" id="footerNote" data-i18n="menu.footer">v161・繽紛樂</div>
+  <div class="footer-note" id="footerNote" data-i18n="menu.footer">v162・繽紛樂</div>
 </div>
 
 <!-- ★ v112 開局選項視窗：取代首頁的「繼續上一局」卡片，把選擇挪到玩家真的要開局的那一刻 -->
@@ -1792,7 +1792,7 @@
       src: String(ev.filename || '').slice(0, 120),
       line: ev.lineno || 0, col: ev.colno || 0,
       stack: ev.error && ev.error.stack ? String(ev.error.stack).slice(0, MAX_STACK) : '',
-      ver: 'v161',
+      ver: 'v162',
     });
   });
 
@@ -1804,7 +1804,7 @@
       msg: String((reason && reason.message) || reason || '(無訊息)').slice(0, 200),
       src: '', line: 0, col: 0,
       stack: reason && reason.stack ? String(reason.stack).slice(0, MAX_STACK) : '',
-      ver: 'v161',
+      ver: 'v162',
     });
   });
 
@@ -1846,7 +1846,7 @@ const I18N = {
 'zh-Hant': {
   _name:'繁體中文',
   'menu.title':'繽紛樂', 'menu.tagline':'消除方塊。收集寶石',
-  'menu.footer':'v161・繽紛樂',
+  'menu.footer':'v162・繽紛樂',
   /* ★ v112 開局選項視窗（取代首頁的「繼續上一局」卡片） */
   'st.titleResume':'上次還有一局沒下完', 'st.titleFresh':'準備好了嗎',
   'st.metaLv':'第 {n} 關 · {s} 分',
@@ -1964,7 +1964,7 @@ const I18N = {
 'en': {
   _name:'English',
   'menu.title':'Vivid Blast', 'menu.tagline':'Clear blocks. Collect gems.',
-  'menu.footer':'v161 · Vivid Blast',
+  'menu.footer':'v162 · Vivid Blast',
   /* ★ v112 start options dialog */
   'st.titleResume':'You left a run unfinished', 'st.titleFresh':'Ready?',
   'st.metaLv':'Level {n} · {s} pts',
@@ -2077,7 +2077,7 @@ const I18N = {
 'ja': {
   _name:'日本語',
   'menu.title':'ビビッドブラスト', 'menu.tagline':'ブロックを消して、宝石を集めよう',
-  'menu.footer':'v161・ビビッドブラスト',
+  'menu.footer':'v162・ビビッドブラスト',
   /* ★ v112 スタート選択ウィンドウ */
   'st.titleResume':'前回の途中データがあります', 'st.titleFresh':'準備はいい？',
   'st.metaLv':'レベル {n} · {s} 点',
@@ -6596,7 +6596,6 @@ function showLose(){
   HZ.paused = true;   // ★ v35 凍結氣球。否則「盤面塞死」視窗開著時氣球仍在膨脹：
                       //   玩家讀文案的每一秒都在扣血，甚至會在視窗背後撞上仙人掌，
                       //   讓 HZ.boom 二次呼叫 showLose、把「清出空間」救援覆寫成「洩氣一半」→ 救完盤面還是死的
-  saveGame();   // ★ v21 失敗也存檔（無盡模式最佳分落地）
   clearRun();   // ★ v101 這局已死 → 丟掉當局存檔。重開 App 不該掉進一個註定失敗的盤面；
                 //   玩家若在此視窗選擇復活，下一手落子的 afterMove 會自動重新寫回
   cancelBombAim();       // ★ v36 死局瞬間收掉瞄準模式，避免視窗下誤觸
@@ -6623,6 +6622,10 @@ function showLose(){
     _recentScores.push(score);
     if(_recentScores.length > adConfig.reviveRecentWindow) _recentScores.shift();
   }
+  /* ★ v162 存檔挪到這裡：舊版在 _runCount++ 與 _recentScores 寫入「之前」就存檔，
+     玩家若在失敗畫面直接關 App，這一局不會被記到，高分救援的判定基準會少一局。
+     現在等局數與近局分數都更新完才落地（最佳分 bumpBest 早在對局中即時更新，不受影響）。 */
+  saveGame();   // ★ v21 失敗也存檔
 
   if(AD_PROFILE === 'blockblast' && !hiRun){
     showMiniLose();
@@ -8464,9 +8467,14 @@ function startLevel(){
   refreshEconomyUI();       // ★ v36 側欄鑽石/炸彈數即時同步
 
   initBoard();
-  generateResidualPuzzle();  // ★ v159 反向出題引擎：鋪好殘局＋算出保證有解的開局手牌（存進 pendingOpeningHand）
   generateGoals();          // 走當前模式的 setup()（會讀 curDiff）
   HZ.syncGoals();           // ★ v32 機關關覆寫目標為 3 種×8。務必早於 refillTray()
+  /* ★ v162 順序修正：殘局出題必須排在「本關目標」與 HZ.active 都定好之後。
+     generateResidualPuzzle() 內部用 makePiece() 做解答牌與陪襯牌，而 makePiece()
+     會讀 goals（挑寶石顏色）與 HZ.active（決定發光寶石）。v159 放在前面時，
+     開局三張牌讀到的是「上一關」的目標與機關狀態 —— 寶石顏色可能是本關根本不收的，
+     機關關的開局牌也拿不到發光寶石。兩者都不讀 board，所以挪後不影響出題本身。 */
+  generateResidualPuzzle();  // ★ v159 反向出題引擎：鋪好殘局＋算出保證有解的開局手牌（存進 pendingOpeningHand）
   /* ★ v141 順序修正：舊版 calcCellSize() 跑在 renderGoals() 之前，
      量到的是「上一個模式」還留在畫面上的任務欄高度 —— 這就是每次切模式
      棋盤大小都不一樣的真正原因（無盡←→寶石來回切會一大一小交替）。
