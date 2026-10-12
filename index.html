@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<title>繽紛樂 v160</title>
-<meta property="og:title" content="繽紛樂 v160">
+<title>繽紛樂 v161</title>
+<meta property="og:title" content="繽紛樂 v161">
 <meta name="google" content="notranslate">
 <meta property="og:description" content="VIVID BLAST 繽紛樂 放方塊・消整排・看花開！台灣獨立製作">
 <meta property="og:type" content="website">
@@ -918,11 +918,7 @@
   .gem-pile-icon { width:44px; height:44px; display:block; filter:drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
   .mode-card .mc-name { font-size:19px; font-weight:800; margin-bottom:3px; }
   .mode-card .mc-desc { font-size:12.5px; opacity:.85; line-height:1.4; }
-  .mode-card.endless { background:linear-gradient(135deg,#3949ab,#5c6bc0); box-shadow:0 8px 22px rgba(57,73,171,.4); }
   .mode-card.gem     { background:linear-gradient(135deg,#00897b,#26a69a); box-shadow:0 8px 22px rgba(0,137,123,.4); }
-  /* ★ v33 氣球大逃亡：漸層直接取 HZ.SKIN.ramp 的頭尾（天藍→洋紅），卡片就是模式的預告片 */
-  .mode-card.balloon { background:linear-gradient(135deg,#3fb0ea,#7b63e6 52%,#d0388a);
-                       box-shadow:0 8px 22px rgba(208,56,138,.4); }
   .mode-card.locked  { background:linear-gradient(135deg,#3a3f5a,#4a4f6e); cursor:default; opacity:.85; }
 
   /* ★ v101 續玩卡片：偵測到中局存檔才出現，排在所有模式卡之前。
@@ -1307,33 +1303,13 @@
     </span>
   </button>
   <div class="lvpick-row" id="gemLvPickRow"><span class="lvpick-btn" id="gemLvPick" data-mode="gem" data-i18n="lvpick.btn">🏆 選關</span></div>
+  <!-- ★ v161 模式精簡：無盡、計時兩張死卡已移除，選單只剩繽紛收集（畫面上的選單在 V112_ROWS） -->
 
-  <button class="mode-card endless" data-mode="endless">
-    <span class="emoji">♾️</span>
-    <span>
-      <div class="mc-name" data-i18n="mode.endless.name">無盡模式</div>
-      <div class="mc-desc" data-i18n="mode.endless.desc">沒有終點，放到沒空間為止。挑戰你的極限。</div>
-    </span>
-  </button>
-
-  <!-- ⚠ v119 起 #menu.v112 讓所有 .mode-card 都 display:none —— 這三張卡是死 DOM，
-       畫面上真正在跑的選單在 MENU_ROWS（搜 name:'TIMED'）。留著只因 JS 仍抓 id
-       更新續玩徽章與選關列；要刪必須連同那段 JS 一起，屬於「選單系統」場次。
-       ★ v137 圖示 🎈→⏰：舊圖示已害我誤判過一次現役圖示是氣球。 -->
-  <button class="mode-card balloon" data-mode="balloon">
-    <span class="soon" id="balloonBest" style="display:none"></span>
-    <span class="emoji">⏰</span>
-    <span>
-      <div class="mc-name" data-i18n="mode.balloon.name">倒數</div>
-      <div class="mc-desc" data-i18n="mode.balloon.desc">藍線繞著棋盤外框跑，繞完一圈就時間到。消除方塊把線往回推，達成收集寶石數過關。</div>
-    </span>
-  </button>
-  <div class="lvpick-row" id="balloonLvPickRow"><span class="lvpick-btn" id="balloonLvPick" data-mode="balloon" data-i18n="lvpick.btn">🏆 選關</span></div>
 
   <!-- ★ v112 SVG 選單容器：內容由 buildMenuSVG() 以座標繪製 -->
   <div id="menuSvgHost"></div>
 
-  <div class="footer-note" id="footerNote" data-i18n="menu.footer">v160・繽紛樂</div>
+  <div class="footer-note" id="footerNote" data-i18n="menu.footer">v161・繽紛樂</div>
 </div>
 
 <!-- ★ v112 開局選項視窗：取代首頁的「繼續上一局」卡片，把選擇挪到玩家真的要開局的那一刻 -->
@@ -1732,10 +1708,8 @@
       <div class="shop-sec-title">🎨 皮膚材質福利（<span id="testerSkinCount">0</span> 款）</div>
       <div id="testerSkinList"></div>
 
-      <div class="shop-sec-title">🎮 三大玩法模式</div>
-      <div class="shop-item"><span class="si-ic">♾️</span><div class="si-info"><div class="si-name">無盡模式</div><div class="si-desc">沒有終點，測試手感、消除爽度、防死局重洗牌</div></div></div>
+      <div class="shop-sec-title">🎮 玩法模式</div>
       <div class="shop-item"><span class="si-ic">🍡</span><div class="si-info"><div class="si-name">繽紛收集</div><div class="si-desc">主線關卡，測試皮膚邂逅機率、碎片收集、難度曲線</div></div></div>
-      <div class="shop-item"><span class="si-ic">⏰</span><div class="si-info"><div class="si-name">倒數</div><div class="si-desc">倒數線救援，測試線條繞圈、炸彈瞄準、震動回饋</div></div></div>
 
       <div class="shop-sec-title">💎 商業變現項目</div>
       <div class="shop-item"><span class="si-ic">🎁</span><div class="si-info"><div class="si-name">每日簽到禮</div><div class="si-desc">每日金幣領取，測試紅點提醒、換日邏輯</div></div></div>
@@ -1818,7 +1792,7 @@
       src: String(ev.filename || '').slice(0, 120),
       line: ev.lineno || 0, col: ev.colno || 0,
       stack: ev.error && ev.error.stack ? String(ev.error.stack).slice(0, MAX_STACK) : '',
-      ver: 'v160',
+      ver: 'v161',
     });
   });
 
@@ -1830,7 +1804,7 @@
       msg: String((reason && reason.message) || reason || '(無訊息)').slice(0, 200),
       src: '', line: 0, col: 0,
       stack: reason && reason.stack ? String(reason.stack).slice(0, MAX_STACK) : '',
-      ver: 'v160',
+      ver: 'v161',
     });
   });
 
@@ -1872,11 +1846,11 @@ const I18N = {
 'zh-Hant': {
   _name:'繁體中文',
   'menu.title':'繽紛樂', 'menu.tagline':'消除方塊。收集寶石',
-  'menu.footer':'v160・繽紛樂',
+  'menu.footer':'v161・繽紛樂',
   /* ★ v112 開局選項視窗（取代首頁的「繼續上一局」卡片） */
   'st.titleResume':'上次還有一局沒下完', 'st.titleFresh':'準備好了嗎',
-  'st.metaLv':'第 {n} 關 · {s} 分', 'st.metaScore':'{s} 分',
-  'st.resume':'繼續上次', 'st.resumeSubLv':'從第 {n} 關接下去', 'st.resumeSubEndless':'接著上次的分數',
+  'st.metaLv':'第 {n} 關 · {s} 分',
+  'st.resume':'繼續上次', 'st.resumeSubLv':'從第 {n} 關接下去',
   'st.new':'開新的一局', 'st.start':'開始', 'st.chal':'⚔️ 挑戰', 'st.cancel':'先不玩',
   /* ★ v103 選關系統 */
   'lvpick.btn':'🏆 選關', 'lvpick.title':'🏆 選擇關卡', 'lvpick.sub':'挑戰自己的紀錄',
@@ -1889,14 +1863,9 @@ const I18N = {
   'menu.resume':'▶ 續玩 第 {n} 關',
   /* ★ v101 中局續玩卡片 */
   'resume.name':'繼續上一局', 'resume.drop':'放棄這局',
-  'resume.meta.gem':'繽紛收集・第 {lv} 關・{s} 分', 'resume.meta.endless':'無盡模式・{s} 分',
-  'resume.meta.balloon':'計時・第 {lv} 關・{s} 分',
+  'resume.meta.gem':'繽紛收集・第 {lv} 關・{s} 分',
   'resume.dropConfirm':'確定放棄這局的進度嗎？放棄後就回不來了。',
-  'mode.endless.name':'無盡模式', 'mode.endless.desc':'沒有終點，放到沒空間為止。挑戰你的極限。',
   'mode.gem.name':'繽紛收集', 'mode.gem.desc':'收集不同顏色寶石使對應的花苗成長，全數花朵綻放進入下一關。',
-  /* ★ v145 總監定案：對玩家一律稱「計時模式」，不再出現「氣球／倒數」。
-     註解務必獨立成行 —— 這一行後面還接著 mode.balloon.desc，行尾 // 會把它一起吃掉。 */
-  'mode.balloon.name':'計時模式', 'mode.balloon.desc':'藍線繞著棋盤外框跑，繞完一圈就時間到。消除方塊把線往回推，達成收集寶石數過關。',
   'gear.sound':'音效', 'gear.haptic':'震動', 'gear.shop':'商店', 'gear.skin':'換膚', 'gear.tester':'測試員模式', 'gear.home':'主選單',
   'gear.paused':'遊戲暫停中',   // ★ v87 防作弊暫停幕文字
   'side.level':'關卡', 'side.score':'分數', 'side.best':'最佳', 'side.hint':'提示', 'side.bomb':'炸彈', 'side.dm':'💎 鑽石', 'side.gold':'🪙 金幣',
@@ -1919,13 +1888,10 @@ const I18N = {
      玩家剛打完自己最清楚，不需要被複述一次；而且分數改用「本關得分」，
      跟 v103 大分數的定義一致（累積總分被遊玩時間污染，不適合當成就感指標）。 */
   'win.title':'🎉 恭喜過關！', 'win.scoreLabel':'本關得分', 'card.go':'開始', 'card.video':'看影片領金幣',
-  'intro.level':'第 {n} 關', 'mode.endless':'無盡模式',
-  'win.balloonTitle':'🎉 恭喜過關！',
+  'intro.level':'第 {n} 關',
   'win.next':'下一關 →', 'win.home':'回主選單',
   'lose.title':'😿 沒空間了',
-  'lose.text.endless':'盤面塞滿了，這局到此為止。看廣告換一批方塊續命，或重新開始。',
   'lose.text.gem':'盤面塞滿放不下了！看廣告換一批方塊續命，或重新挑戰本關。',
-  'lose.score':'本局得分 {s}　最佳 {b}。{nr}', 'lose.newRecord':'刷新紀錄！',
   'lose.boomTitle':'💥 時間到！', 'lose.boomText':'藍線繞完了一圈⋯⋯看廣告讓線退回一半，原地再拼一次！',
   'lose.retry':'重新開始', 'lose.home':'回主選單',
   /* ★ v125 極簡失敗卡（低分死亡）＋ 慶祝式救援視窗（高分死亡） */
@@ -1998,11 +1964,11 @@ const I18N = {
 'en': {
   _name:'English',
   'menu.title':'Vivid Blast', 'menu.tagline':'Clear blocks. Collect gems.',
-  'menu.footer':'v160 · Vivid Blast',
+  'menu.footer':'v161 · Vivid Blast',
   /* ★ v112 start options dialog */
   'st.titleResume':'You left a run unfinished', 'st.titleFresh':'Ready?',
-  'st.metaLv':'Level {n} · {s} pts', 'st.metaScore':'{s} pts',
-  'st.resume':'Resume', 'st.resumeSubLv':'Pick up from level {n}', 'st.resumeSubEndless':'Keep your score',
+  'st.metaLv':'Level {n} · {s} pts',
+  'st.resume':'Resume', 'st.resumeSubLv':'Pick up from level {n}',
   'st.new':'Start a new run', 'st.start':'Start', 'st.chal':'⚔️ Challenge', 'st.cancel':'Not now',
   /* ★ v103 level picker */
   'lvpick.btn':'🏆 Levels', 'lvpick.title':'🏆 Select Level', 'lvpick.sub':'Beat your own record',
@@ -2015,12 +1981,9 @@ const I18N = {
   'menu.resume':'▶ Resume Lv {n}',
   /* ★ v101 mid-run resume card */
   'resume.name':'Resume last run', 'resume.drop':'Discard this run',
-  'resume.meta.gem':'Vivid Collect · Lv {lv} · {s} pts', 'resume.meta.endless':'Endless · {s} pts',
-  'resume.meta.balloon':'Countdown · Lv {lv} · {s} pts',
+  'resume.meta.gem':'Vivid Collect · Lv {lv} · {s} pts',
   'resume.dropConfirm':'Discard this run for good? There is no undo.',
-  'mode.endless.name':'Endless', 'mode.endless.desc':'No finish line — play until the board fills up. Push your limits.',
   'mode.gem.name':'Vivid Collect', 'mode.gem.desc':'Collect gems of each color to grow the matching sprouts — when every flower blooms, you advance.',
-  'mode.balloon.name':'Countdown', 'mode.balloon.desc':'A blue line traces the board — when it closes the loop, time is up. Clear blocks to push it back and collect enough gems to pass.',
   'gear.sound':'Sound', 'gear.haptic':'Vibration', 'gear.shop':'Shop', 'gear.skin':'Themes', 'gear.tester':'Tester Mode', 'gear.home':'Main Menu',
   'gear.paused':'Game Paused',   // ★ v87
   'side.level':'LEVEL', 'side.score':'SCORE', 'side.best':'BEST', 'side.hint':'Hint', 'side.bomb':'Bomb', 'side.dm':'💎 Gems', 'side.gold':'🪙 Gold',
@@ -2037,13 +2000,10 @@ const I18N = {
   'login.guest':'Guest', 'login.using':'Active', 'login.google':'Sign in with Google', 'login.apple':'Sign in with Apple', 'login.soon':'Coming soon',
   'lang.title':'🌐 Select Language', 'lang.using':'Active',
   'win.title':'🎉 Level Clear!', 'win.scoreLabel':'Level score', 'card.go':'Start', 'card.video':'Watch for coins',
-  'intro.level':'Level {n}', 'mode.endless':'Endless',
-  'win.balloonTitle':'🎉 Level Clear!',
+  'intro.level':'Level {n}',
   'win.next':'Next Level →', 'win.home':'Main Menu',
   'lose.title':'😿 No Space Left',
-  'lose.text.endless':'The board is full — that\'s the run. Watch an ad for fresh blocks, or restart.',
   'lose.text.gem':'The board jammed up! Watch an ad for fresh blocks, or retry this level.',
-  'lose.score':'Score {s}　Best {b}. {nr}', 'lose.newRecord':'New record!',
   'lose.boomTitle':'💥 Time Up!', 'lose.boomText':'The line closed the loop... Watch an ad to push it back halfway and keep going!',
   'lose.retry':'Restart', 'lose.home':'Main Menu',
   'mini.title':'Nice try!', 'mini.retry':'Play again', 'mini.home':'Menu',
@@ -2117,11 +2077,11 @@ const I18N = {
 'ja': {
   _name:'日本語',
   'menu.title':'ビビッドブラスト', 'menu.tagline':'ブロックを消して、宝石を集めよう',
-  'menu.footer':'v160・ビビッドブラスト',
+  'menu.footer':'v161・ビビッドブラスト',
   /* ★ v112 スタート選択ウィンドウ */
   'st.titleResume':'前回の途中データがあります', 'st.titleFresh':'準備はいい？',
-  'st.metaLv':'レベル {n} · {s} 点', 'st.metaScore':'{s} 点',
-  'st.resume':'つづきから', 'st.resumeSubLv':'レベル {n} から再開', 'st.resumeSubEndless':'スコアを引き継ぐ',
+  'st.metaLv':'レベル {n} · {s} 点',
+  'st.resume':'つづきから', 'st.resumeSubLv':'レベル {n} から再開',
   'st.new':'最初から', 'st.start':'スタート', 'st.chal':'⚔️ 挑戦', 'st.cancel':'あとで',
   /* ★ v103 レベル選択 */
   'lvpick.btn':'🏆 レベル選択', 'lvpick.title':'🏆 レベルを選ぶ', 'lvpick.sub':'自己記録に挑戦',
@@ -2134,12 +2094,9 @@ const I18N = {
   'menu.resume':'▶ レベル {n} から再開',
   /* ★ v101 途中セーブの再開カード */
   'resume.name':'前回の続きから', 'resume.drop':'このプレイを破棄',
-  'resume.meta.gem':'ビビッドコレクト・レベル {lv}・{s} 点', 'resume.meta.endless':'エンドレス・{s} 点',
-  'resume.meta.balloon':'カウントダウン・レベル {lv}・{s} 点',
+  'resume.meta.gem':'ビビッドコレクト・レベル {lv}・{s} 点',
   'resume.dropConfirm':'このプレイの進行を破棄しますか？元には戻せません。',
-  'mode.endless.name':'エンドレス', 'mode.endless.desc':'終わりなき挑戦。盤面が埋まるまで、限界に挑もう。',
   'mode.gem.name':'ビビッドコレクト', 'mode.gem.desc':'色ごとの宝石を集めて花の苗を育てよう。すべての花が咲いたら次のステージへ。',
-  'mode.balloon.name':'カウントダウン', 'mode.balloon.desc':'青いラインが盤面のふちを一周したらタイムアップ。ブロックを消してラインを押し戻し、宝石を集めてクリアしよう。',
   'gear.sound':'サウンド', 'gear.haptic':'バイブ', 'gear.shop':'ショップ', 'gear.skin':'きせかえ', 'gear.tester':'テスターモード', 'gear.home':'メニュー',
   'gear.paused':'一時停止中',   // ★ v87
   'side.level':'レベル', 'side.score':'スコア', 'side.best':'ベスト', 'side.hint':'ヒント', 'side.bomb':'ボム', 'side.dm':'💎 ジェム', 'side.gold':'🪙 ゴールド',
@@ -2156,13 +2113,10 @@ const I18N = {
   'login.guest':'ゲストモード', 'login.using':'使用中', 'login.google':'Googleでログイン', 'login.apple':'Appleでログイン', 'login.soon':'近日公開',
   'lang.title':'🌐 言語を選択', 'lang.using':'使用中',
   'win.title':'🎉 クリア！', 'win.scoreLabel':'スコア', 'card.go':'スタート', 'card.video':'動画でコイン',
-  'intro.level':'レベル {n}', 'mode.endless':'エンドレス',
-  'win.balloonTitle':'🎉 クリア！',
+  'intro.level':'レベル {n}',
   'win.next':'次のレベル →', 'win.home':'メニューへ',
   'lose.title':'😿 置き場がない…',
-  'lose.text.endless':'盤面がいっぱいに。広告を見て新しいブロックで続けるか、最初からやり直そう。',
   'lose.text.gem':'盤面が詰まった！広告を見て新しいブロックで続けるか、このレベルに再挑戦しよう。',
-  'lose.score':'スコア {s}　ベスト {b}。{nr}', 'lose.newRecord':'新記録！',
   'lose.boomTitle':'💥 タイムアップ！', 'lose.boomText':'ラインが一周してしまった…広告を見ればラインが半分戻って、その場で再開できる！',
   'lose.retry':'リトライ', 'lose.home':'メニューへ',
   'mini.title':'もう一回！', 'mini.retry':'もう一局', 'mini.home':'メニュー',
@@ -2249,11 +2203,11 @@ let dragState = null;
 let pendingOpeningHand = null;   // ★ v159 殘局謎題引擎：本關「解答牌＋陪襯牌」暫存，refillTray() 第一次發牌時取用一次即清空
 
 /* ===== 模式系統狀態 ===== */
-let currentMode = null;    // 'endless' | 'gem'（'rescue' 留給 v7）
+let currentMode = null;    // 'gem'（★ v161 起只剩繽紛收集）
 let score = 0;             // 本局分數（無盡模式核心）
 /* ★ v64 D2 歷史最佳分「分家」：三模式各記各的帳。
    舊制單一 bestScore 會被 gem 跨關累積分打到幾千分，endless 的 BEST 直接被污染。 */
-let bestScores = { gem:0, endless:0, balloon:0 };
+let bestScores = { gem:0, endless:0, balloon:0 };   // ★ v161 無盡／計時模式已移除，但兩本舊帳簿照常讀寫保留，玩家既有紀錄不丟（日後繽紛樂 2、3 可接回）
 function getBest(){ return (currentMode && bestScores[currentMode]) || 0; }
 function bumpBest(){ if(currentMode && score > (bestScores[currentMode]||0)) bestScores[currentMode] = score; }
 
@@ -2276,14 +2230,6 @@ let movesLeft = 0;         // 剩餘步數（寶石模式核心壓力源）
      loseTitle/Text 失敗文案
 */
 const MODES = {
-  // ───────── 無盡模式：刷分耐力戰，放不下才結束 ─────────
-  endless: {
-    name:'無盡模式', useGoals:false, useMoves:false, useScore:true,
-    setup(){ goals=[]; movesLeft=0; },
-    isWin(){ return false; },                 // 永不主動「過關」
-    loseTitle:'lose.title',            // ★ v36 i18n key（顯示時經 T() 查表）
-    loseText:'lose.text.endless',
-  },
   // ───────── 胖嘟嘟收集：餵飽動物過關，盤面塞死才失敗（不限步數，公平） ─────────
   gem: {
     name:'繽紛收集', useGoals:true, useMoves:false, useScore:true,
@@ -2314,23 +2260,7 @@ const MODES = {
       movesLeft = 0; // 不再使用步數
     },
     isWin(){ return goals.every(g=>g.got>=g.need); },
-    // 失敗＝盤面塞死放不下（與無盡模式同源，公平且靠實力）
-    loseTitle:'lose.title', loseText:'lose.text.gem',   // ★ v36 i18n key
-  },
-  /* ★ v145 命名備忘：對玩家的稱呼是「計時模式」（見 mode.balloon.name）。
-     內部鍵值仍叫 'balloon' —— 那是存檔、續關紀錄、廣告救援分流共用的識別碼，
-     改了會讓玩家既有的存檔對不上模式。內部鍵與對外名稱本來就不必一致，
-     底下註解裡的「氣球」是 v33~v136 的歷史脈絡，保留以免日後看不懂當初為何這樣設計。 */
-  /* ───────── ★ v33 氣球大逃亡：整局都是機關關，關關加速 ─────────
-     目標與勝負條件跟 gem 同源；差異全部收在 HZ 裡（見 HZ.tuneFor）：
-       • goals 由 HZ.syncGoals() 覆寫成 3 種 × need(lv)
-       • 氣球速度 base(lv) 隨關卡爬升
-     失敗有兩條路：氣球爆（HZ.boom）或盤面塞死（anyPlaceable）。
-     兩條路各自有救援分流，見 reviveBtn。 */
-  balloon: {
-    name:'倒數', useGoals:true, useMoves:false, useScore:true,
-    setup(){ goals=[]; movesLeft=0; },   // 真正的目標在 HZ.syncGoals() 產生（緊接在後）
-    isWin(){ return goals.length>0 && goals.every(g=>g.got>=g.need); },
+    // 失敗＝盤面塞死放不下（公平且靠實力）
     loseTitle:'lose.title', loseText:'lose.text.gem',   // ★ v36 i18n key
   },
 };
@@ -5233,44 +5163,6 @@ const HZ = {
     goalTypes:3, goalNeed:8,   // 機關關專屬短目標：3 種 × 8 = 24 顆
   },
 
-  /* ★ v33 氣球大逃亡的難度曲線（貪婪機器人在真引擎規則上實測定案）
-     ------------------------------------------------------------
-     兩支旋鈕，各管一件事：
-       base(lv)  氣球爬得多快   → 直接的「時間壓力」
-       need(lv)  一關要收幾顆   → 拉長關卡，讓 ramp 的平方加速在後段咬人
-     types 固定 3 種：這模式賣的是短跑的緊張感，追 5 種會拖長到失焦。
-
-     ── 模擬結果（每格 400 局；玩家分三檔手速）──
-       關卡  base  need |  熟練          |  普通(主客群)        |  生疏
-       Lv 1  10.0   6   | 100% 48s 峰28% | 100% 61s 峰41% 紅 1% | 100%
-       Lv 5  11.3   7   | 100% 54s 峰37% | 100% 66s 峰53% 紅 4% |  88%
-       Lv 9  12.6   8   | 100% 58s 峰47% |  96% 71s 峰68% 紅29% |  59%
-       Lv11  13.2   8   | 100% 57s 峰50% |  92% 70s 峰72% 紅42% |  53%
-       Lv13  13.8   9   |  99% 63s 峰59% |  78% 73s 峰83% 紅68% |  25%
-       Lv15  14.5   9   |  99% 62s 峰62% |  67% 72s 峰87% 紅79% |  21%
-       Lv20+ 14.5   9   |  98% 63s 峰63% |  69% 72s 峰87% 紅77% |  17%
-
-     設計意圖：
-       • Lv1~7 普通玩家幾乎不會輸 → 讓人先愛上這個機制（honeymoon）
-       • Lv9 起紅燈開始常亮，Lv13 是第一道真的牆
-       • Lv15 封頂在「普通約 2/3 勝率、每關都見紅燈」→ 卡但不絕望，正是激勵廣告的甜蜜點
-       • 熟練玩家封頂後仍有 98% 勝率 → 技術永遠有回報，這條線不能塌
-
-     ⚠ 已知的跨裝置飄移（v32 就存在，此版未動，留待決策）：
-       base 的單位是 px/s，但跑道長 HZ.total = getTotalLength() 隨視窗高度浮動：
-         Artifacts 預覽(~640px高) ≈ 1050px ← 上表與 gem 的 base=13 都在這裡實測
-         手機全螢幕 390×844      ≈ 1162px  → 跑道長 11%，同樣 base 會偏簡單
-         iPhone SE 375×667       ≈  955px  → 跑道短  9%，同樣 base 會偏難
-       想讓手感跨裝置一致，正解是把旋鈕從「px/s」換成「跑完全程要幾秒」：
-         base = HZ.total / crossSec(lv)     // Lv1 ≈ 105s，Lv15 封頂 ≈ 72s
-       這會一併改到 gem 機關關的定案值，屬於獨立議題，不塞進這次的補丁。
-     ------------------------------------------------------------ */
-  B: {
-    types:3,
-    base0:10,    baseStep:0.32, baseCap:14.5,   // base = min(cap, base0 + (lv-1)*step)
-    need0:6,     needEvery:4,   needCap:9,      // need = min(cap, need0 + floor((lv-1)/every))
-  },
-
   /* ★ v137 跨裝置難度校正（治 v33 就存在的舊傷）
      ---------------------------------------------------------------
      B/P 表裡的 base 與 deflate 單位都是 px，而跑道長 HZ.total 隨裝置浮動。
@@ -5368,23 +5260,13 @@ HZ.pointAt = function(len){
 /* 本關要用哪組參數？gem 的第 20/40… 關吃「定案值」，氣球模式吃「關卡曲線」。
    分支只在這裡發生一次，tick/onFood 一律讀 HZ.run —— 引擎其餘部分不知道模式存在。 */
 HZ.tuneFor = function(){
-  if(currentMode === 'balloon'){
-    const B = HZ.B, lv = level;
-    HZ.run = {
-      base:    Math.min(B.baseCap, B.base0 + (lv-1)*B.baseStep),
-      need:    Math.min(B.needCap, B.need0 + Math.floor((lv-1)/B.needEvery)),
-      types:   B.types,
-      deflate: HZ.P.deflate,
-    };
-  } else {
-    HZ.run = { base:HZ.P.base, deflate:HZ.P.deflate, need:HZ.P.goalNeed, types:HZ.P.goalTypes };
-  }
+  // ★ v161 計時模式移除後只剩收集模式機關關一種用法，直接吃定案值 P
+  HZ.run = { base:HZ.P.base, deflate:HZ.P.deflate, need:HZ.P.goalNeed, types:HZ.P.goalTypes };
 };
 
 HZ.syncGoals = function(){
   // ★ 必須在 refillTray() 之前執行 —— active 決定第一批托盤牌有沒有發光食物
-  HZ.active = (currentMode === 'balloon')                          // 氣球模式：整局都是機關關
-           || (currentMode === 'gem' && HZ.isLevel(level));        // 收集模式：每 20 關一次
+  HZ.active = (currentMode === 'gem' && HZ.isLevel(level));        // 收集模式：每 20 關一次（★ v161 計時模式已移除）
   // ★ v55 機關關版面：#app 掛上 hz-on → 棋盤讓出左側走廊給氣球（v54 隱藏側欄後
   //    棋盤變寬，把 x≈32 的左側跑道整條蓋住 = 玩家看不到生命線）。
   //    這裡是 startLevel 裡最早知道 HZ.active 的時機點，且早於 calcCellSize()，
@@ -6667,12 +6549,6 @@ function showWin(){
     goldCoin += rw; refreshEconomyUI();
     fillWinArt(T('win.title'), rw);
     document.getElementById('nextBtn').style.display='';
-  } else if(currentMode==='balloon'){
-    // ★ v33 氣球模式：分開記最高關（跟 gem 的進度互不干擾）
-    if(level+1 > maxBalloonLevel) maxBalloonLevel = level+1;
-    goldCoin += ECON.winReward; refreshEconomyUI();   // ★ v37 氣球模式同樣領工資（金幣）
-    fillWinArt(T('win.balloonTitle'), ECON.winReward);
-    document.getElementById('nextBtn').style.display='';
   }
   // ★ v102 關卡別最佳分結算：用「本關實得」而非累積總分（見 updateLevelBestLine 註解）
   {
@@ -6691,7 +6567,7 @@ function showWin(){
           box.textContent = T('lvb.winKeep', { b:r.prev.toLocaleString(), n:r.now.toLocaleString() });
         }
       } else {
-        box.style.display = 'none';   // 無盡模式沒有關卡概念
+        box.style.display = 'none';   // 保底：非關卡制模式不顯示
       }
     }
   }
@@ -6710,9 +6586,7 @@ function showLose(){
   // ★ v6：卡關失敗 → 連勝歸零，重新進入「放水→爬升」的舒服節奏
   winStreak = 0;
   document.getElementById('loseTitle').textContent = T(m.loseTitle);   // ★ v36 經 T() 查表
-  // 無盡模式失敗順手秀出本局成績
   let txt = T(m.loseText);
-  if(currentMode==='endless'){ const _b=getBest(); txt = T('lose.score', {s:score, b:_b, nr:(score>=_b&&score>0)?T('lose.newRecord'):''}); }   // ★ v64 D2
   // ★ v32：機關關「氣球爆炸」有自己的敘事（盤面塞死則沿用原文案）
   if(HZ.loseNow){
     document.getElementById('loseTitle').textContent = T('lose.boomTitle');
@@ -7965,7 +7839,7 @@ let levelBest = { gem:{}, balloon:{} };
 
 /* 哪些模式適用關卡別最佳分。集中在這裡判斷，避免日後新增模式時
    又要在四五個地方各補一次 if —— 「氣球不能續關」就是這樣漏掉的。 */
-function modeUsesLevelBest(m){ return m === 'gem' || m === 'balloon'; }
+function modeUsesLevelBest(m){ return m === 'gem'; }   // ★ v161 只剩收集模式
 
 function getLevelBest(mode, lv){
   if(!modeUsesLevelBest(mode)) return 0;
@@ -8068,7 +7942,7 @@ function saveGame(){
       diamonds, bombCount, lastDailyClaim,   // ★ v36 經濟系統（買了東西重開失效 = 客訴，必存）
       goldCoin, adGoldDate, adGoldCount, firstPurchaseUsed, playerName,   // ★ v128 雙貨幣＋暱稱（改名卡已下架，不再存冷卻時間戳）
       lang,                                  // ★ v36 語言偏好
-      _runCount, _recentScores, _lastAdRun,  // ★ v125 局數累計與近局手感（不存檔的話關 App 再回來高分判定就重來）
+      _runCount, _recentScores,              // ★ v125 局數累計與近局手感（不存檔的話關 App 再回來高分判定就重來）
     };
     localStorage.setItem(SAVE_KEY, JSON.stringify(data));
   }catch(e){ /* 隱私模式/預覽環境禁用 → 靜默退回記憶體模式 */ }
@@ -8134,7 +8008,6 @@ function loadGame(){
     if(typeof d.lang==='string' && I18N[d.lang]) lang = d.lang;                                 // ★ v36 語言偏好
     if(typeof d._runCount==='number')       _runCount = Math.max(0, d._runCount|0);              // ★ v125
     if(Array.isArray(d._recentScores))      _recentScores = d._recentScores.filter(x=>Number.isFinite(x)).slice(-adConfig.reviveRecentWindow);
-    if(typeof d._lastAdRun==='number')      _lastAdRun = Math.max(0, d._lastAdRun|0);
   }catch(e){ /* 壞檔或禁用 → 用預設值，不崩 */ }
 }
 
@@ -8153,7 +8026,6 @@ function loadGame(){
    ============================================================ */
 function maxLevelOf(mode){
   if(mode === 'gem')     return Math.max(1, maxLevelReached);
-  if(mode === 'balloon') return Math.max(1, maxBalloonLevel);
   return 1;
 }
 
@@ -8342,7 +8214,7 @@ function resumeRun(){
   updateStreakBadge(false);
 
   const levelVal = document.getElementById('levelVal');
-  if(levelVal) levelVal.textContent = (currentMode==='endless') ? '∞' : level;
+  if(levelVal) levelVal.textContent = level;
 
   HZ.syncStage();                  // 內含 HZ.reset()（inflated 歸零）與 HZ.layout()（重算 total）
   if(d.hz && HZ.active){
@@ -8433,12 +8305,7 @@ const adConfig = {
   minLevelMin: 5,          // ★ v125 固定 3 關 → 隨機 5～9 關。固定值會被玩家預期，
   minLevelMax: 9,          //   「廣告觸發不可預測」是專案原則
 
-  /* ── 無盡模式：以「局」計 ── */
-  graceRunsEndless: 10,    // 前 10 局完全免強制廣告
-  minRunMin: 5,            // 之後每 5～9 局才候選一次
-  minRunMax: 9,
-
-  minCooldownSec: 90,      // 兩種模式共用的時間閘門
+  minCooldownSec: 90,      // 時間閘門
   interstitialSec: 5,      // 過場廣告長度（秒）
 
   /* ── 死亡救援（自願式激勵廣告）── */
@@ -8461,19 +8328,15 @@ const adConfig = {
 };
 let _lastAdTime = 0;       // 上一支強制廣告的時間戳（ms）
 let _lastAdLevel = 0;      // 上一支強制廣告時的關卡數
-let _lastAdRun = 0;        // ★ v125 上一支強制廣告時的「局數」（無盡模式用）
 let _runCount = 0;         // ★ v125 玩家累計完成的局數（存檔）
 let _recentScores = [];    // ★ v125 近 N 局分數（手感基準，存檔）
 let _nextLevelGate = 5;    // 本輪隨機出來的關數門檻
-let _nextRunGate = 5;      // 本輪隨機出來的局數門檻
 let _reviveOffered = false;// ★ v125 這一局是否已經給過救援機會
 
-/* 重新骰「下一支廣告要隔幾關 / 幾局」。播完廣告後呼叫。 */
+/* 重新骰「下一支廣告要隔幾關」。播完廣告後呼叫。 */
 function rollAdGates(){
   _nextLevelGate = adConfig.minLevelMin +
     Math.floor(Math.random()*(adConfig.minLevelMax - adConfig.minLevelMin + 1));
-  _nextRunGate = adConfig.minRunMin +
-    Math.floor(Math.random()*(adConfig.minRunMax - adConfig.minRunMin + 1));
 }
 rollAdGates();
 
@@ -8482,25 +8345,10 @@ rollAdGates();
 function shouldShowInterstitial(){
   if(isPremium) return false;                       // 付費去廣告
   if(currentMode!=='gem') return false;             // ★ v64 C1 黑名單改白名單：只有 gem 模式的中性過場能插。
-                                                    //   氣球是全遊戲最緊張的模式，過關喘口氣被塞 5 秒廣告 = 體驗謀殺；
-                                                    //   endless 沒有過場、選單(null)更不用說——一行擋光所有漏網模式。
+                                                    //   選單(null)等非對局狀態一行擋光。
   if(level <= adConfig.gracePeriodLevels) return false;         // 新手保護期
   if(level - _lastAdLevel < _nextLevelGate) return false; // 關數閘門（★ v125 隨機 5~9）
   if(Date.now() - _lastAdTime < adConfig.minCooldownSec*1000) return false; // 時間閘門
-  return true;
-}
-
-/* ★ v125 無盡模式專用：判斷「按下再來一局之後」是否該播廣告。
-   刻意不在 showLose() 當下判斷 —— 廣告要落在「玩家已經決定繼續玩」的那一刻，
-   不是他剛輸掉、正在懊惱的那一秒。 */
-function shouldShowRunAd(){
-  if(isPremium) return false;
-  if(AD_PROFILE !== 'blockblast') return false;
-  if(currentMode !== 'endless') return false;
-  if(_reviveOffered) return false;                  // 這局已給過救援機會 → 不再強迫
-  if(_runCount <= adConfig.graceRunsEndless) return false;
-  if(_runCount - _lastAdRun < _nextRunGate) return false;
-  if(Date.now() - _lastAdTime < adConfig.minCooldownSec*1000) return false;
   return true;
 }
 
@@ -8552,7 +8400,6 @@ function isHighScoreRun(sc){
 function playInterstitialAd(done){
   _lastAdTime = Date.now();
   _lastAdLevel = level;
-  _lastAdRun = _runCount;   // ★ v125 無盡模式以「局」計，一併記錄
   rollAdGates();            // ★ v125 播完立刻重骰下一個隨機門檻，玩家無法預期
   // ── 模擬 5 秒廣告：黑幕 + 倒數 + 「廣告」字樣 ──
   const veil = document.getElementById('adVeil');
@@ -8635,9 +8482,9 @@ function startLevel(){
        ② 1.4 秒的動畫裡真正看得清楚的只有中間一瞬，要靠錄影暫停才捕捉得到
      慶祝的職責交還給過關視窗（那裡玩家會停留、看得完），這裡保持乾淨。
      v148 建立的 playCelebration 呈現層保留，分數里程碑仍在使用。 */
-  // ★ v14 左側關卡卡：闖關模式顯示關數，無盡模式顯示 ∞
+  // ★ v14 左側關卡卡：顯示關數
   const levelVal = document.getElementById('levelVal');
-  levelVal.textContent = (currentMode!=='endless') ? level : '∞';
+  levelVal.textContent = level;
   // ★ v154 舊的「第 X 關」飄字與 ⚠ 難度橫幅已由開始前卡片取代（總監定案），見 showStartCard
   HZ.syncStage();           // ★ v32 起舞台（非機關關會自動關閉圖層）
   document.getElementById('winOverlay').classList.remove('show');
@@ -8648,7 +8495,7 @@ function startLevel(){
 
 /* ============================================================
    ★ v154 開始前卡片
-   內容：模式=收集/計時 → 「第 N 關」；收集模式再加一行難度名（白／綠／藍／紅）；無盡 → 「無盡模式」。
+   內容：「第 N 關」＋一行難度名（白／綠／藍／紅）。（★ v161 計時、無盡已移除）
    點綠鈕放行；紫鈕回主選單；橘鈕看影片領金幣（沿用 watchAdForGold，同一份每日上限）。
    ============================================================ */
 function showStartCard(){
@@ -8656,7 +8503,7 @@ function showStartCard(){
   if(!card){ startCardOpen = false; return; }   // 保底：節點不存在就別把遊戲鎖死
   const lv = document.getElementById('startLv');
   const df = document.getElementById('startDiff');
-  lv.textContent = (currentMode==='endless') ? T('mode.endless') : T('intro.level', {n:level});
+  lv.textContent = T('intro.level', {n:level});
   if(currentMode==='gem'){
     const d = tierDispOf(curDiff);
     df.textContent = T(TIER_NAME_KEYS[d]);
@@ -8726,9 +8573,7 @@ function enterMode(mode, forceLevel){
   if(typeof forceLevel === 'number' && forceLevel >= 1 && modeUsesLevelBest(mode)){
     level = Math.min(Math.floor(forceLevel), maxLevelOf(mode));
   } else {
-    level = (mode==='gem'     && maxLevelReached > 1) ? maxLevelReached
-          : (mode==='balloon' && maxBalloonLevel  > 1) ? maxBalloonLevel
-          : 1;
+    level = (mode==='gem' && maxLevelReached > 1) ? maxLevelReached : 1;
   }
   score = 0;
   lastMilestone = 0;        // ★ v148 里程碑歸零點：新的一局（不是新的一關）。score 在這裡歸零，兩者必須同進退
@@ -8755,21 +8600,12 @@ function goHome(){
   refreshResumeCard();           // ★ v101 回選單就長出續玩卡片（存檔在離開對局前已由 afterMove 寫好）
 }
 
-/* 選單徽章：氣球模式的歷史最高關。破紀錄的數字擺在按鈕上，比任何文案都會叫人再按一次。 */
+/* 選單徽章：續玩關數。★ v161 計時模式徽章隨模式移除 */
 function refreshMenuBadges(){
-  const b = document.getElementById('balloonBest');
-  if(b){
-    // ★ v101 改用 menu.resume：現在氣球真的會從這關續玩，文案就必須是「續玩」而非
-    //   純炫耀的「最高」—— 否則玩家看到數字會以為按下去得從頭重打，反而不敢按
-    if(maxBalloonLevel > 1){ b.textContent = T('menu.resume', {n:maxBalloonLevel}); b.style.display = ''; }
-    else                   { b.style.display = 'none'; }
-  }
   // ★ v103 選關入口：至少打過 2 關才顯示（只有 1 關可選等於沒得選，白佔版面）
   {
     const gp = document.getElementById('gemLvPickRow');
-    const bp = document.getElementById('balloonLvPickRow');
-    if(gp) gp.classList.toggle('show', maxLevelOf('gem')     >= 2);
-    if(bp) bp.classList.toggle('show', maxLevelOf('balloon') >= 2);
+    if(gp) gp.classList.toggle('show', maxLevelOf('gem') >= 2);
   }
   // ★ v64 D3 gem 模式續玩徽章：磨到第 25 關的玩家明天回來就從第 25 關繼續——留存的命根子
   const g = document.getElementById('gemBest');
@@ -8816,16 +8652,13 @@ document.getElementById('retryBtn').onclick = ()=>{
   restartRun();
 }; // 重新開始本關
 
-/* ★ v125 無盡模式的廣告點就在這裡。
-   刻意不在 showLose() 當下播 —— 廣告要落在「玩家已經決定繼續玩」的那一刻，
-   不是他剛輸掉、正在懊惱的那一秒。
-   結構上跟收集模式的「過關 → 廣告 → 下一關」同源：廣告在過場，不在傷口上。 */
+/* 重新開始本關。★ v161 原本的「無盡模式再來一局廣告」隨模式一起移除；
+   失敗重試一律不播強制廣告（卡關的玩家不能被二次懲罰）。 */
 function restartRun(){
   hideMiniLose();
   const lo = document.getElementById('loseOverlay');
   if(lo){ lo.classList.remove('show'); lo.classList.remove('celebrate'); }
-  if(shouldShowRunAd()){ playInterstitialAd(()=>startLevel()); }
-  else startLevel();
+  startLevel();
 }
 document.getElementById('miniRetryBtn').onclick = ()=>{
   score = levelStartScore; retrySameDiff = true; restartRun();
@@ -9432,7 +9265,7 @@ const V112 = {
   VBW: 340,          // 畫布寬；背景圖也是 100% 寬，兩者比例永遠鎖住
   LOGO_RATIO: 0.57,  // ★ v114 校到真實 LOGO 底緣（0.51 低估了「繽紛樂」的發光暈）
   SAFE: 66,          // 第一列與遊戲名的安全距離（總監定案：很遠）
-  ROW_GAP: 6,        // 各列一律等距（總監定案：密）；★ v127 拆掉 VIVID RANK 後為三列，VBH 自動收合
+  ROW_GAP: 6,        // 各列一律等距（總監定案：密）；★ v161 只剩一列，VBH 自動收合
   ICW: 36,           // 圖示方格寬（總監定案：大）
   FS: 13,            // 字級（總監定案：小）
   GAP: 9,            // 圖示與字之間
@@ -9447,11 +9280,7 @@ const V112 = {
 const V112_ROWS = [
   { id:'gem',  mode:'gem',     kind:'gemPile', name:'COLLECT',
     c:[[38,190,172],[0,120,108],[0,96,88]] },
-  /* ★ v117 色值＝v116 原值 ×1.40 後夾在 255（總監調整台定案）；aMul 為該列專屬濃度係數 */
-  { id:'end',  mode:'endless', kind:'infinity', name:'ENDLESS',
-    c:[[146,168,255],[73,92,232],[56,73,196]], aMul:0.84 },
-  { id:'tim',  mode:'balloon', kind:'emoji', ico:'\u23F0', name:'TIMED', shake:true,
-    c:[[120,150,240],[140,96,224],[206,64,150]] },
+  /* ★ v161 模式精簡：ENDLESS、TIMED 兩列移除，選單只剩 COLLECT（聯賽入口於第 5 場另行設計） */
 ];
 
 function _v112el(tag, attrs){
@@ -9540,54 +9369,6 @@ function buildMenuSVG(padMul){
         while(src && src.firstChild) nested.appendChild(src.firstChild);
       }catch(e){}
       o.ico = nested;
-    } else if(r.kind === 'infinity'){
-      /* ★ v115 ∞ 從系統 emoji（U+267E FE0F）收回來自己畫。
-         emoji 是「跟字型借的字符」：拿不到輪廓，就沒辦法照寶石那套白紙底處理，
-         而且彩色字符各家支援不同 —— LINE 內建瀏覽器吃得到彩色版顯示藍色，
-         Safari 退回單色字形變灰（總監 20260807 實機對照）。借來的東西控制不住。
-         改自繪路徑後就跟寶石同一套規矩：
-           下層＝不透明白色實底（白紙底，把顏色與彩虹背景隔開）
-           上層＝預先算好的實色藍，禁用 opacity<1
-           再上＝更細的淺藍高光，做出圓管受光面
-         這樣它壓在背景的哪一段彩虹上，都是同一顆藍。 */
-      const nested = _v112el('svg', { x:0, y:cy - icw/2,
-                                      width:icw, height:icw, viewBox:'0 0 100 100' });
-      const D = 'M 30 50 C 30 34.5, 42.5 34.5, 50 50 C 57.5 65.5, 70 65.5, 70 50'
-              + ' C 70 34.5, 57.5 34.5, 50 50 C 42.5 65.5, 30 65.5, 30 50 Z';
-      /* ★ v117 lay() 增加第三個參數 dy（垂直位移，user unit）。純新增，
-         省略時行為與 v116 完全一致 —— 高光層需要往上偏一點才像受光面。 */
-      /* ★ v119 方案乙（總監 20260807 定案）：∞ 實測只佔格子 47%×30%，
-         而同排的 ⏰🏆 是 86% —— 不是錯覺，是量得出來的小。
-         整組以格心 (50,50) 為軸放大 KS 倍，線寬同步除以 KW；
-         KS/KW = 1.226 即為線條在螢幕上實際加粗的倍率（略粗一階，圓管感保留）。
-         v117 在調整台定案的兩個色值一個字都沒動。 */
-      /* ★ v120 線寬方案甲（總監 20260807 實機：「圖示大小 OK，線條再稍微粗一點」）。
-         ★ v121 總監 20260808 實機改判方案乙：KW 1.42 → 1.30，螢幕線寬 3.68px。
-         ★ v122 總監 20260808 實機：「圖夠大了但是太細」→ KW 1.30 → 1.00，
-         螢幕線寬 3.68px → 4.79px（較 v119 +55%）。圈內留空仍有 8.9px，
-         兩個圈不會糊成實心 8。放大倍率 KS 不動，
-         所以圖示的外框尺寸與版面對齊完全不受影響，只有筆畫變實。
-         再往上（KW 1.20）兩個圈的留空會收到 5.7px，開始糊成實心 8 —— 那是天花板。 */
-      const KS = 1.90, KW = 1.00;
-      const lay = (w, col, dy)=> _v112el('path', { d:D, fill:'none', stroke:col,
-        'stroke-width':(w/KW), 'stroke-linecap':'round', 'stroke-linejoin':'round',
-        transform: dy ? ('translate(0 '+dy+')') : '' });
-      /* ★ v116 白紙底拿掉（總監 20260807 實機：白邊）。白紙底是為「實心色塊」
-         隔離背景而設計的；∞ 是線條圖，白底必須比線條粗才蓋得住 →
-         溢出的部分就直接變成外框白邊。⏰🏆 同為實心不透明圖案也沒有白底，
-         ∞ 比照辦理：實色藍，opacity 全程不動，跨瀏覽器同色不受影響。 */
-      /* ★ v117 深淺定案（總監於「ENDLESS 深淺調整台」實測，H222 S100 L69）：
-         v116 的 #3f6fd8 / 11.5 太粗太沉。改細線高明度 —— 線條變細後單位面積的
-         深色減少，同一顆藍在視覺上就亮一階；再疊一層更淡的藍當受光面，
-         讓它從「一條藍線」變成「一根藍色圓管」。
-         兩層都是預先算好的實色 HEX，opacity 一律不碰。 */
-      /* 高光位移也一起除以 KW —— 位移與線寬的比例維持 v117 定值，
-         放大後受光面才不會從「上緣」滑到「管子中間」。 */
-      const grp = _v112el('g', { transform:'translate(50 50) scale(' + KS + ') translate(-50 -50)' });
-      grp.appendChild(lay(7,   '#6190ff'));            // 實色本體
-      grp.appendChild(lay(1.5, '#92aff2', -1.5/KW));   // 高光層（上緣受光面）
-      nested.appendChild(grp);
-      o.ico = nested;
     } else {
       /* emoji 一律 text-anchor:middle 對到方格中心 ——
          用 start 對到的是字符盒左緣，各 emoji 內建留白不同，必歪 */
@@ -9644,7 +9425,7 @@ function buildMenuSVG(padMul){
        v115 新增的 ∞ 也是巢狀 <svg>，卻掉進 else 分支被當成 text 處理 →
        整顆右移半格（icw/2＝18），黏在 ENDLESS 文字上、與上下兩列不同軸
        （總監 20260807 實機截圖）。判斷條件補上 infinity。 */
-    if(o.r.kind === 'gemPile' || o.r.kind === 'infinity') o.ico.setAttribute('x', startX);
+    if(o.r.kind === 'gemPile') o.ico.setAttribute('x', startX);
     else                                                  o.ico.setAttribute('x', startX + icw/2);
     /* ★ v113 抖動軸心寫死成該圖示的實際中心（user unit）。
        原本靠 transform-box:fill-box + transform-origin:center —— iOS Safari 對 SVG
@@ -9742,8 +9523,6 @@ function openStartOptions(mode){
   const box = document.getElementById('startOpt');
   if(!box) return;
   const d = v112LiveRun(mode);
-  const usesLevel = (typeof modeUsesLevelBest === 'function')
-    ? modeUsesLevelBest(mode) : (mode !== 'endless');
 
   const title = document.getElementById('soTitle');
   const meta  = document.getElementById('soMeta');
@@ -9754,12 +9533,8 @@ function openStartOptions(mode){
 
   if(d){
     title.textContent = T('st.titleResume');
-    meta.textContent  = usesLevel
-      ? T('st.metaLv', { n: Math.max(1, d.level|0), s: (Math.max(0, d.score|0)).toLocaleString() })
-      : T('st.metaScore', { s: (Math.max(0, d.score|0)).toLocaleString() });
-    go.innerHTML = T('st.resume') + '<small>' + (usesLevel
-      ? T('st.resumeSubLv', { n: Math.max(1, d.level|0) })
-      : T('st.resumeSubEndless')) + '</small>';
+    meta.textContent  = T('st.metaLv', { n: Math.max(1, d.level|0), s: (Math.max(0, d.score|0)).toLocaleString() });
+    go.innerHTML = T('st.resume') + '<small>' + T('st.resumeSubLv', { n: Math.max(1, d.level|0) }) + '</small>';
     go.style.display = '';
     nw.textContent   = T('st.new');
     go.onclick = ()=>{ closeStartOptions(); if(!resumeRun()) enterMode(mode); };
@@ -9771,14 +9546,10 @@ function openStartOptions(mode){
   }
   nw.onclick = ()=>{ closeStartOptions(); if(typeof clearRun==='function') clearRun(); enterMode(mode); };
 
-  // ⚔️挑戰：只有有關卡制的模式才有選關可言
-  if(usesLevel){
-    chal.style.display = '';
-    chal.textContent = T('st.chal');
-    chal.onclick = ()=>{ closeStartOptions(); openLevelPicker(mode); };
-  } else {
-    chal.style.display = 'none';
-  }
+  // ⚔️挑戰：選關（★ v161 只剩關卡制模式，常駐顯示）
+  chal.style.display = '';
+  chal.textContent = T('st.chal');
+  chal.onclick = ()=>{ closeStartOptions(); openLevelPicker(mode); };
   cancel.textContent = T('st.cancel');
   cancel.onclick = closeStartOptions;
 
