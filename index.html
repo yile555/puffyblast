@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<title>繽紛樂 v163</title>
-<meta property="og:title" content="繽紛樂 v163">
+<title>繽紛樂 v165</title>
+<meta property="og:title" content="繽紛樂 v165">
 <meta name="google" content="notranslate">
 <meta property="og:description" content="VIVID BLAST 繽紛樂 放方塊・消整排・看花開！台灣獨立製作">
 <meta property="og:type" content="website">
@@ -1317,7 +1317,7 @@
   <!-- ★ v112 SVG 選單容器：內容由 buildMenuSVG() 以座標繪製 -->
   <div id="menuSvgHost"></div>
 
-  <div class="footer-note" id="footerNote" data-i18n="menu.footer">v163・繽紛樂</div>
+  <div class="footer-note" id="footerNote" data-i18n="menu.footer">v165・繽紛樂</div>
 </div>
 
 <!-- ★ v112 開局選項視窗：取代首頁的「繼續上一局」卡片，把選擇挪到玩家真的要開局的那一刻 -->
@@ -1801,7 +1801,7 @@
       src: String(ev.filename || '').slice(0, 120),
       line: ev.lineno || 0, col: ev.colno || 0,
       stack: ev.error && ev.error.stack ? String(ev.error.stack).slice(0, MAX_STACK) : '',
-      ver: 'v163',
+      ver: 'v165',
     });
   });
 
@@ -1813,7 +1813,7 @@
       msg: String((reason && reason.message) || reason || '(無訊息)').slice(0, 200),
       src: '', line: 0, col: 0,
       stack: reason && reason.stack ? String(reason.stack).slice(0, MAX_STACK) : '',
-      ver: 'v163',
+      ver: 'v165',
     });
   });
 
@@ -1855,7 +1855,7 @@ const I18N = {
 'zh-Hant': {
   _name:'繁體中文',
   'menu.title':'繽紛樂', 'menu.tagline':'消除方塊。收集寶石',
-  'menu.footer':'v163・繽紛樂',
+  'menu.footer':'v165・繽紛樂',
   /* ★ v112 開局選項視窗（取代首頁的「繼續上一局」卡片） */
   'st.titleResume':'上次還有一局沒下完', 'st.titleFresh':'準備好了嗎',
   'st.metaLv':'第 {n} 關 · {s} 分',
@@ -1974,7 +1974,7 @@ const I18N = {
 'en': {
   _name:'English',
   'menu.title':'Vivid Blast', 'menu.tagline':'Clear blocks. Collect gems.',
-  'menu.footer':'v163 · Vivid Blast',
+  'menu.footer':'v165 · Vivid Blast',
   /* ★ v112 start options dialog */
   'st.titleResume':'You left a run unfinished', 'st.titleFresh':'Ready?',
   'st.metaLv':'Level {n} · {s} pts',
@@ -2088,7 +2088,7 @@ const I18N = {
 'ja': {
   _name:'日本語',
   'menu.title':'ビビッドブラスト', 'menu.tagline':'ブロックを消して、宝石を集めよう',
-  'menu.footer':'v163・ビビッドブラスト',
+  'menu.footer':'v165・ビビッドブラスト',
   /* ★ v112 スタート選択ウィンドウ */
   'st.titleResume':'前回の途中データがあります', 'st.titleFresh':'準備はいい？',
   'st.metaLv':'レベル {n} · {s} 点',
@@ -3889,9 +3889,9 @@ const SHAPE_LIB = [
   // 3x3 大塊頭（養輕敵王牌，常出）
   // ★ v57 sweet 標籤：甜蜜連發節奏系統的牌池分組（A=大塊爽消 / B=方磚短條 / C=長條）。
   //    連發時只從同池抽牌，玩家進入「隨手放都對」的自動駕駛節奏——Block Blast 精髓。
-  { tier:'common', weight:7, sweet:'A', cells:[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]] },
+  { tier:'common', weight:5, sweet:'A', cells:[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]] },   // ★ v164 總監定案 7→5
   // 2x2 正方形（v57 加權 8→9：最百搭的爽牌）
-  { tier:'common', weight:9, sweet:'B', cells:[[0,0],[0,1],[1,0],[1,1]] },
+  { tier:'common', weight:7, sweet:'B', cells:[[0,0],[0,1],[1,0],[1,1]] },   // ★ v164 總監定案 9→7
   // 三格長條（橫 / 直）
   // ★ v58 sweet2 雙池標籤：三格長條同時屬於 B 池（方磚短條）與 C 池（長條）。
   //    C 池原本只有 2 個成員（4 格橫/直），連發 3 抽極易全同——「三根一樣的長條」
@@ -3914,11 +3914,12 @@ const SHAPE_LIB = [
   // Z 型（2 個方向）
   // ★ v57 Z/S 大降權 4→1.5：真機實測回報「出現率高到像被系統刁難」。
   //    Z/S 是唯一「放下去必留缺口」的常態牌，密度一高挫折感暴衝。保留少量維持變化即可。
-  { tier:'common', weight:1.5, cells:[[0,1],[0,2],[1,0],[1,1]] },   // Z 橫
-  { tier:'common', weight:1.5, cells:[[0,0],[1,0],[1,1],[2,1]] },   // Z 直
+  // ★ v164 總監定案：Z/S 四款由常態改為中等（每手受難度的中等牌上限管控）
+  { tier:'trap', weight:1.55, cells:[[0,1],[0,2],[1,0],[1,1]] },   // Z 橫
+  { tier:'trap', weight:1.5,  cells:[[0,0],[1,0],[1,1],[2,1]] },   // Z 直
   // S 型（Z 的鏡像，2 個方向）
-  { tier:'common', weight:1.5, cells:[[0,0],[0,1],[1,1],[1,2]] },   // S 橫
-  { tier:'common', weight:1.5, cells:[[0,1],[1,0],[1,1],[2,0]] },   // S 直
+  { tier:'trap', weight:1.55, cells:[[0,0],[0,1],[1,1],[1,2]] },   // S 橫
+  { tier:'trap', weight:1.55, cells:[[0,1],[1,0],[1,1],[2,0]] },   // S 直
   // 3x2 / 2x3 矩形（橫 / 豎）（v57 加權 4→6：與 3x3 同屬「看起來很簡單」的安心牌）
   { tier:'common', weight:6, sweet:'A', cells:[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]] }, // 2x3 橫
   { tier:'common', weight:6, sweet:'A', cells:[[0,0],[0,1],[1,0],[1,1],[2,0],[2,1]] }, // 3x2 豎
@@ -3931,10 +3932,10 @@ const SHAPE_LIB = [
   { tier:'trap', weight:3, cells:[[0,0],[1,0],[1,1],[2,0]] },     // T 轉270
   // 三格等邊小 L（4 個旋轉方向）
   // ★ v57 小L 降權 3→1.5：與 Z/S 同案處理——四個方向累積出現率過高，體感被夾擊。
-  { tier:'trap', weight:1.5, cells:[[0,0],[0,1],[1,0]] },           // 小L
-  { tier:'trap', weight:1.5, cells:[[0,0],[0,1],[1,1]] },           // 小L 轉90
-  { tier:'trap', weight:1.5, cells:[[0,1],[1,0],[1,1]] },           // 小L 轉180
-  { tier:'trap', weight:1.5, cells:[[0,0],[1,0],[1,1]] },           // 小L 轉270
+  { tier:'trap', weight:2,   cells:[[0,0],[0,1],[1,0]] },           // 小L（★ v164 1.5→2）
+  { tier:'trap', weight:2,   cells:[[0,0],[0,1],[1,1]] },           // 小L 轉90（★ v164 1.5→2）
+  { tier:'trap', weight:2,   cells:[[0,1],[1,0],[1,1]] },           // 小L 轉180（★ v164 1.5→2）
+  { tier:'trap', weight:2,   cells:[[0,0],[1,0],[1,1]] },           // 小L 轉270（★ v164 1.5→2）
   // 五格長條（橫 / 直）
   { tier:'trap', weight:3, cells:[[0,0],[0,1],[0,2],[0,3],[0,4]] },
   { tier:'trap', weight:3, cells:[[0,0],[1,0],[2,0],[3,0],[4,0]] },
@@ -3954,7 +3955,63 @@ const SHAPE_LIB = [
   { tier:'rare', weight:0.05, cells:[[0,0],[1,1]] },              // 斜2
   { tier:'rare', weight:0.5,  cells:[[0,0],[1,1],[2,2]] },        // 斜3（3格，不在本次降權範圍內）
   { tier:'rare', weight:0.03, cells:[[0,1],[1,0]] },              // 反斜2
+
+  // ============ ★ v164 總監新增（一律加在陣列最尾端：存檔用索引記形狀，前面的編號不能位移） ============
+  { tier:'trap', weight:2, cells:[[0,0],[0,1],[0,2],[1,0],[2,0]] },   // 大 L 轉90
+  { tier:'trap', weight:2, cells:[[0,0],[0,1],[0,2],[1,2],[2,2]] },   // 大 L 轉180
+  { tier:'trap', weight:2, cells:[[0,2],[1,2],[2,0],[2,1],[2,2]] },   // 大 L 轉270
+  { tier:'rare', weight:0.5, cells:[[0,2],[1,1],[2,0]] },             // 反斜 3
 ];
+/* ============================================================
+   ★ v164 發牌手感改版（總監 20261013 定案）
+   ------------------------------------------------------------
+   真機長期回報：同一個形狀、同一個方向會「黏著」連續出現，反方向卻一直不來；
+   L、T、Z 這類不規則牌連續塞進來，盤面留下一堆補不齊的空洞。
+   模擬實測（v163，約 1,100 手）：
+     • 上一手出現的形狀下一手又出現：24%（純隨機只有約 12%）
+     • 整手與上一手完全相同：13%（甜蜜連發的牌池各只有 3 種形狀，連發時每手一模一樣）
+     • 一手有 2～3 張不規則牌：41%；連續兩手都這樣：19%
+   成因：公平發牌要求「三張都放得下」，盤面越擠，能通過的就越是固定那幾個方向，
+   盤面變化又慢，於是下一手還是同一批方向。
+   三個對策：
+     ① 發牌記憶：上一手發過的形狀權重 ×0.3、上上手 ×0.6；同家族（同形狀的其他方向）×1.6
+     ② 不規則牌上限：一手最多幾張依難度；上一手已經 ≥2 張，這一手最多 1 張；盤面過半滿最多 1 張
+     ③ 甜蜜連發改良：每手只放 2 張連發牌＋1 張一般牌，而且避開上一手用過的形狀
+   ============================================================ */
+/* 形狀家族：把 8 種旋轉／鏡像正規化後取最小字串，同一個形狀的不同方向會得到同一個家族名 */
+function _shapeFamily(cells){
+  const vars=[];
+  for(let m=0;m<2;m++) for(let k=0;k<4;k++){
+    let pts=cells.map(([r,c])=>[r,m?-c:c]);
+    for(let t=0;t<k;t++) pts=pts.map(([r,c])=>[c,-r]);
+    const mr=Math.min(...pts.map(p=>p[0])), mc=Math.min(...pts.map(p=>p[1]));
+    vars.push(pts.map(([r,c])=>(r-mr)+','+(c-mc)).sort().join(';'));
+  }
+  return vars.sort()[0];
+}
+SHAPE_LIB.forEach(s=>{ s.fam = _shapeFamily(s.cells); });
+/* 不規則牌：不是實心矩形的牌（L/J/T/Z/S/小L/大L）。救命牌（rare）不算，它們是來解圍的 */
+function isIrregularDef(def){
+  if(!def || def.tier==='rare') return false;
+  const R=Math.max(...def.cells.map(c=>c[0]))+1, C=Math.max(...def.cells.map(c=>c[1]))+1;
+  return def.cells.length !== R*C;
+}
+function isIrregularPiece(p){ return !!(p && p.sig && isIrregularDef(p.sig)); }
+const DEAL_MEMO = { last:[], prev:[], lastIrr:0 };   // 最近兩手發過的形狀（SHAPE_LIB 定義物件）
+const IRR_CAP = { chill:1, normal:1, spike:2, hard:2, boss:2 };
+function dealMemoWeight(s){
+  let m = 1;
+  if(DEAL_MEMO.last.indexOf(s) >= 0) m *= 0.3;
+  else if(DEAL_MEMO.prev.indexOf(s) >= 0) m *= 0.6;
+  else if(DEAL_MEMO.last.some(x=> x.fam === s.fam)) m *= 1.6;   // 上一手出現過的形狀的「其他方向」
+  return m;
+}
+function dealMemoPush(trio){
+  DEAL_MEMO.prev = DEAL_MEMO.last;
+  DEAL_MEMO.last = trio.map(p=>p.sig).filter(Boolean);
+  DEAL_MEMO.lastIrr = trio.filter(isIrregularPiece).length;
+}
+function dealMemoReset(){ DEAL_MEMO.last=[]; DEAL_MEMO.prev=[]; DEAL_MEMO.lastIrr=0; }
 /* ★ v78 辨識度治本：方塊底色全面「淡化＋降飽和」。
    病根：舊值（#3d7fd6 中藍 / #3fa66a 中綠 / #7a52c9 中紫）跟寶石色是「同色系、只差明度」，
    藍寶石落在藍方塊、綠寶石落在綠方塊時兩者亮度接近 → 視覺糊成一片。
@@ -4230,15 +4287,18 @@ function pickPieceColor(){
 /* 依權重隨機抽一個形狀（權重越高越常出）
    ★ v6：依本關難度動態調整「救命小牌(rare)」的權重 ——
         放水關大量塞救命牌，魔王關幾乎抽不到，這是難度節奏的關鍵旋鈕。 */
-function pickWeightedShape(){
+function pickWeightedShape(pool){
   const boost = curDiff.rareBoost || 1;
-  const total = SHAPE_LIB.reduce((s,x)=>s + x.weight * (x.tier==='rare'?boost:1), 0);
+  const src = pool || SHAPE_LIB;
+  // ★ v164 發牌記憶：剛發過的形狀降權、同家族其他方向加權（見 DEAL_MEMO）
+  const wOf = x => x.weight * (x.tier==='rare'?boost:1) * dealMemoWeight(x);
+  const total = src.reduce((s,x)=>s + wOf(x), 0);
   let roll = Math.random()*total;
-  for(const s of SHAPE_LIB){
-    roll -= s.weight * (s.tier==='rare'?boost:1);
+  for(const s of src){
+    roll -= wOf(s);
     if(roll<=0) return s;
   }
-  return SHAPE_LIB[0];
+  return src[0];
 }
 
 /* ===== 工具函式 ===== */
@@ -5709,8 +5769,8 @@ function refillTray(){
       （真機實測：盤面剩 36 格空位但 3x3 無處可放＋剩餘兩張無法消任何行列）。
       新規則消滅發牌死刑；玩家中途放牌互相卡死仍會輸——那是策略責任，輸得心服口服。
       公平是「順序陷阱」設計能成立的地基：玩家100%信任牌有解，才會怪自己不怪系統。
-   ② 甜蜜連發節奏：盤面夠空時有機率進入 2~3 手「同池爽牌連發」（3x3/矩形/方磚/長條），
-      玩家進入自動駕駛的爽快節奏；連發結束悄悄切回混合牌——節奏催眠，Block Blast 精髓。 */
+   ② 甜蜜連發（v165 總監定案重做）：盤面幾乎清空（≤20%）時，有機率發出一組「併排剛好 8 格寬、
+      能一次消 2～3 行」的大方塊組合，同一組牌一模一樣連發 2～3 輪；兩次連發之間至少隔 4 手一般牌。 */
 
 /* ★ v61 長條判定：單行或單列、長度 ≥3 的一字牌（3/4/5 格長條都算）。
    makeBalancedTrio 用它執行「一手最多 2 根長條」鐵律。 */
@@ -5736,58 +5796,76 @@ function boardFillRatio(){
 /* 甜蜜連發狀態機：streak = 剩餘連發手數；pool = 本輪連發使用的同型牌池
    ★ v59 新增 lastTag：記住上一輪用的池子，下一輪連發無條件排除它——
    連續兩輪不得同池，根除「長條海」連續出現好幾組、像被系統刁難的觀感。 */
-const RHYTHM = { streak:0, pool:null, lastTag:null };
+const RHYTHM = { streak:0, pool:null, lastTag:null, combo:null, gap:99 };
+
+/* ============================================================
+   ★ v165 甜蜜連發重做（總監 20261013 定案，參考同類遊戲的真正做法）
+   ------------------------------------------------------------
+   舊版（v57～v164）的問題：盤面不到一半滿就可能觸發，三張牌之間沒有關係，
+   中後盤突然亂入，玩家的體感是「系統在害人」。
+   真正的甜蜜連發：
+     • 只在盤面幾乎清空（佔用 ≤ 20%）時出現
+     • 給一組「三張寬度加起來剛好 8 格」的矩形牌，並排放下去就能整排填滿、一次消兩～三行
+       例：3×3（寬3）＋2×3 橫（寬3）＋3×2 直（寬2）＝ 8 → 前兩排填滿，消 2 行
+     • 同一組牌連續 2～3 輪一模一樣（這裡的重複是刻意的爽感，不受發牌記憶限制）
+     • 兩次連發之間至少隔 4 手一般牌
+   組合表用 SHAPE_LIB 的索引：0=3×3、1=2×2、18=2×3 橫、19=3×2 直（直向擺放時同樣成立）
+   ============================================================ */
+const SWEET_COMBOS = [
+  { ids:[0,18,19], w:4 },   // 3×3＋2×3 橫＋3×2 直 → 消 2 行（總監舉例的那一組）
+  { ids:[0,0,19],  w:2 },   // 3×3＋3×3＋3×2 直 → 消 3 行（超甜，少給一點）
+  { ids:[0,0,1],   w:2 },   // 3×3＋3×3＋2×2 → 消 2 行
+  { ids:[18,18,1], w:2 },   // 2×3 橫＋2×3 橫＋2×2 → 消 2 行
+];
+const SWEET_CHANCE = { chill:0.6, normal:0.45, spike:0.35, hard:0.25, boss:0.15 };
+const SWEET_FILL_MAX = 0.20;   // 盤面佔用 ≤ 20% 才可能觸發
+const SWEET_GAP_MIN  = 4;      // 兩次連發之間至少隔幾手一般牌
+function pickSweetCombo(){
+  const tot = SWEET_COMBOS.reduce((a,b)=>a+b.w,0);
+  let r = Math.random()*tot;
+  for(const c of SWEET_COMBOS){ r -= c.w; if(r <= 0) return c; }
+  return SWEET_COMBOS[0];
+}
 
 function makeBalancedTrio(){
   const cap = (curDiff.trapCap ?? 1);
 
-  // ── 節奏決策：不在連發中 → 擲骰子決定要不要開一輪甜蜜連發 ──
-  if(RHYTHM.streak <= 0 && boardFillRatio() < 0.5){
-    const chance = ({ boss:0.10, hard:0.18 })[curDiff.tier] ?? 0.28;   // ★ v153 超級難最少放糖、困難次之，其餘照舊
-    if(Math.random() < chance){
-      RHYTHM.streak = 2 + rand(2);                          // 連發 2~3 手
-      // ★ v59 鐵則：下一輪連發永遠不能跟上一輪同池。
-      //   （原設計曾用倒數計數的冷卻，但失敗的擲骰會把冷卻悄悄耗光、實測擋不住；
-      //    改成無條件排除上一輪的池子。）
-      // ★ v61 C 池（純長條池）從連發名單除名：即使 v59 保證三根形狀互不相同，
-      //   「一手三根全是長條」的觀感依然像被系統刁難（真機回報實錘）。
-      //   連發只保留 A（大塊爽消）與 B（方磚短條）；長條回歸常規隨機發牌，
-      //   並由下方新增的「一手最多 2 根長條」鐵律兜底。
-      let tagPool = ['A','B'];
-      if(RHYTHM.lastTag) tagPool = tagPool.filter(t=> t !== RHYTHM.lastTag);
-      const tag = pick(tagPool);
-      RHYTHM.pool = SHAPE_LIB.filter(s=> s.sweet === tag || s.sweet2 === tag);   // ★ v58 支援雙池標籤
-      RHYTHM.lastTag = tag;
+  // ── ★ v165 甜蜜連發：盤面幾乎清空時，同一組「拼起來剛好整排」的牌連發 2～3 輪 ──
+  if(RHYTHM.streak <= 0){
+    RHYTHM.gap++;
+    if(RHYTHM.gap > SWEET_GAP_MIN && boardFillRatio() <= SWEET_FILL_MAX &&
+       Math.random() < (SWEET_CHANCE[curDiff.tier] ?? 0.4)){
+      RHYTHM.combo = pickSweetCombo();
+      RHYTHM.streak = 2 + rand(2);   // 連發 2～3 輪
     }
   }
-  const sweetPool = (RHYTHM.streak > 0 && RHYTHM.pool && RHYTHM.pool.length) ? RHYTHM.pool : null;
+  if(RHYTHM.streak > 0 && RHYTHM.combo){
+    const sweet = RHYTHM.combo.ids.map(i=> makePiece(SHAPE_LIB[i]));
+    if(sweet.every(pieceFitsSomewhere)){
+      RHYTHM.streak--; RHYTHM.gap = 0;
+      if(RHYTHM.streak <= 0) RHYTHM.combo = null;
+      dealMemoPush(sweet);
+      return sweet.sort(()=> Math.random()-0.5);
+    }
+    RHYTHM.streak = 0; RHYTHM.combo = null; RHYTHM.gap = 1;   // 盤面塞不下了 → 悄悄結束連發，這一手改走一般發牌（算第 1 手間隔）
+  }
 
-  // ── 主生成迴圈：trap 上限 + 三張皆有解，兩關全過才放行 ──
+  // ── 一般發牌：trap 上限 + 不規則牌上限 + 三張皆有解，全部通過才放行 ──
   let trio = null, tries = 0;
   while(tries < 40){
-    // 甜牌池試 15 次還過不了公平鐵律 → 盤面容不下爽牌，放棄本輪連發回歸常規
-    const useSweet = sweetPool && tries < 15;
-    // ★ v59 同池「不放回抽樣」：池子成員數 ≥3 時直接洗牌取前三個，一手三張形狀保證互不相同，
-    //    從結構上根除「長條看起來三個都一樣」的觀感，比事後比對 sig 更徹底。
-    let t;
-    if(useSweet && sweetPool.length >= 3){
-      const shuffled = [...sweetPool].sort(()=> Math.random()-0.5);
-      t = shuffled.slice(0,3).map(def=> makePiece(def));
-    } else {
-      t = [0,1,2].map(()=> useSweet ? makePiece(pick(sweetPool)) : makePiece());
-    }
+    const t = [0,1,2].map(()=> makePiece());
     const trapCount = t.filter(p=>p.tier==='trap').length;
-    // ★ v58 防複製貼上：三張形狀完全相同 → 打回重抽（v59 不放回抽樣後這裡多半用不到，留著當保險）。
-    //    兩張相同是節奏（玩家能接受），三張全同看起來像發牌機壞掉。
+    // ★ v58 防複製貼上：一般發牌三張形狀完全相同 → 打回重抽
     const allSame = t[0].sig && t[0].sig === t[1].sig && t[1].sig === t[2].sig;
-    // ★ v61 長條鐵律：一手最多 2 根長條（3/4/5 格一字牌）。
-    //    連發除名 C 池後，純隨機仍有 ~4% 機率湊出三根長條 —— 這裡直接打回重抽，
-    //    「三根長條同時出現」從結構上絕跡；兩根是正常節奏，保留。
+    // ★ v61 長條鐵律：一手最多 2 根長條（3/4/5 格一字牌）
     const barCount = t.filter(isBarPiece).length;
-    if(!allSame && barCount <= 2 && trapCount <= cap && t.every(pieceFitsSomewhere)){
+    // ★ v164 不規則牌上限（總監定案：L、T、Z 這類連出會留下補不齊的空洞）。嘗試 30 次後才放寬
+    let irrCap = IRR_CAP[curDiff.tier] ?? 1;
+    if(DEAL_MEMO.lastIrr >= 2) irrCap = Math.min(irrCap, 1);
+    if(boardFillRatio() >= 0.5) irrCap = Math.min(irrCap, 1);
+    const irrOk = tries >= 30 || t.filter(isIrregularPiece).length <= irrCap;
+    if(!allSame && barCount <= 2 && trapCount <= cap && irrOk && t.every(pieceFitsSomewhere)){
       trio = t;
-      if(useSweet) RHYTHM.streak--;   // 甜蜜連發成功發出一手
-      else         RHYTHM.streak = 0; // 用常規牌完成 → 中止連發（悄悄換牌的時刻）
       break;
     }
     tries++;
@@ -5795,7 +5873,6 @@ function makeBalancedTrio(){
 
   // ── 保底修復：40 次都湊不齊「三張皆有解」（盤面極刁）→ 逐張換成放得下的牌 ──
   if(!trio){
-    RHYTHM.streak = 0;
     trio = [];
     for(let i=0;i<3;i++){
       let p = null;
@@ -5812,6 +5889,7 @@ function makeBalancedTrio(){
       trio.push(p);
     }
   }
+  dealMemoPush(trio);   // ★ v164 記住這一手，下一手據此避開重複
   return trio;
 }
 
@@ -8465,6 +8543,8 @@ function startLevel(){
     : { tier:'normal', label:'', trapCap:1, rareBoost:1, goalMul:1, moveMul:1 };
   retrySameDiff = false;
   _failCounted = false;     // ★ v163 新的一次嘗試
+  dealMemoReset();          // ★ v164 新的一關：發牌記憶重新開始
+  RHYTHM.streak = 0; RHYTHM.combo = null; RHYTHM.gap = 99;   // ★ v165 新的一關：甜蜜連發狀態歸零
   /* ★ v163 這關還沒過、而且有快照 → 還原同一題（難度與配色一併還原，畫面一模一樣） */
   const _snap = (currentMode==='gem' && levelPuzzle && levelPuzzle.mode===currentMode && levelPuzzle.level===level)
     ? levelPuzzle : null;
