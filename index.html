@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<title>繽紛樂 v162</title>
-<meta property="og:title" content="繽紛樂 v162">
+<title>繽紛樂 v163</title>
+<meta property="og:title" content="繽紛樂 v163">
 <meta name="google" content="notranslate">
 <meta property="og:description" content="VIVID BLAST 繽紛樂 放方塊・消整排・看花開！台灣獨立製作">
 <meta property="og:type" content="website">
@@ -873,6 +873,14 @@
     color:#ffe27a; pointer-events:none; opacity:0;
     filter:drop-shadow(.07em 0 0 #2a0f5e) drop-shadow(-.07em 0 0 #2a0f5e) drop-shadow(0 .07em 0 #2a0f5e) drop-shadow(0 -.07em 0 #2a0f5e); }
   .art-toast.show { animation:artToast 1.6s ease-out forwards; }
+  /* ★ v163 跳過此關：放在三顆主鈕下方、刻意做成低調的小膠囊，不搶「開始」的位置。
+     實色底（不用半透明），疊在美術圖任何位置都一樣清楚。 */
+  .art-skip { position:absolute; left:50%; top:79%; transform:translateX(-50%); display:none;
+    padding:.7em 1.8em; border:0; border-radius:999px; background:#2a0f5e; color:#ffe27a;
+    font-size:4.2em; font-weight:800; white-space:nowrap; cursor:pointer;
+    box-shadow:0 .15em .5em rgba(0,0,0,.45); -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+  .art-skip.show { display:block; }
+  .art-skip:active { transform:translateX(-50%) scale(.95); }
   @keyframes artToast { 0%{opacity:0; transform:translateY(.6em);} 15%{opacity:1; transform:translateY(0);}
     75%{opacity:1;} 100%{opacity:0; transform:translateY(-.6em);} }
   /* 透明熱區：位置由 style 以舞台百分比給定；按下時給一圈白光當回饋（底圖是死的，沒有這圈玩家會以為沒按到） */
@@ -1309,7 +1317,7 @@
   <!-- ★ v112 SVG 選單容器：內容由 buildMenuSVG() 以座標繪製 -->
   <div id="menuSvgHost"></div>
 
-  <div class="footer-note" id="footerNote" data-i18n="menu.footer">v162・繽紛樂</div>
+  <div class="footer-note" id="footerNote" data-i18n="menu.footer">v163・繽紛樂</div>
 </div>
 
 <!-- ★ v112 開局選項視窗：取代首頁的「繼續上一局」卡片，把選擇挪到玩家真的要開局的那一刻 -->
@@ -1448,6 +1456,7 @@
     <button type="button" class="hot" id="startVideoBtn" style="left:21.57%;top:62.50%;width:17.78%;height:11.04%"></button>
     <button type="button" class="hot go" id="startGoBtn" style="left:41.48%;top:63.96%;width:16.11%;height:9.27%"></button>
     <button type="button" class="hot" id="startHomeBtn" style="left:62.22%;top:64.06%;width:15.56%;height:9.17%"></button>
+    <button type="button" class="art-skip" id="startSkipBtn" data-i18n="skip.btn">跳過此關</button><!-- ★ v163 連續失敗 3 次才出現 -->
   </div>
 </div>
 
@@ -1792,7 +1801,7 @@
       src: String(ev.filename || '').slice(0, 120),
       line: ev.lineno || 0, col: ev.colno || 0,
       stack: ev.error && ev.error.stack ? String(ev.error.stack).slice(0, MAX_STACK) : '',
-      ver: 'v162',
+      ver: 'v163',
     });
   });
 
@@ -1804,7 +1813,7 @@
       msg: String((reason && reason.message) || reason || '(無訊息)').slice(0, 200),
       src: '', line: 0, col: 0,
       stack: reason && reason.stack ? String(reason.stack).slice(0, MAX_STACK) : '',
-      ver: 'v162',
+      ver: 'v163',
     });
   });
 
@@ -1846,7 +1855,7 @@ const I18N = {
 'zh-Hant': {
   _name:'繁體中文',
   'menu.title':'繽紛樂', 'menu.tagline':'消除方塊。收集寶石',
-  'menu.footer':'v162・繽紛樂',
+  'menu.footer':'v163・繽紛樂',
   /* ★ v112 開局選項視窗（取代首頁的「繼續上一局」卡片） */
   'st.titleResume':'上次還有一局沒下完', 'st.titleFresh':'準備好了嗎',
   'st.metaLv':'第 {n} 關 · {s} 分',
@@ -1889,6 +1898,7 @@ const I18N = {
      跟 v103 大分數的定義一致（累積總分被遊玩時間污染，不適合當成就感指標）。 */
   'win.title':'🎉 恭喜過關！', 'win.scoreLabel':'本關得分', 'card.go':'開始', 'card.video':'看影片領金幣',
   'intro.level':'第 {n} 關',
+  'skip.btn':'\u{1F4FA} 看影片跳過此關', 'skip.done':'已跳過第 {n} 關',
   'win.next':'下一關 →', 'win.home':'回主選單',
   'lose.title':'😿 沒空間了',
   'lose.text.gem':'盤面塞滿放不下了！看廣告換一批方塊續命，或重新挑戰本關。',
@@ -1964,7 +1974,7 @@ const I18N = {
 'en': {
   _name:'English',
   'menu.title':'Vivid Blast', 'menu.tagline':'Clear blocks. Collect gems.',
-  'menu.footer':'v162 · Vivid Blast',
+  'menu.footer':'v163 · Vivid Blast',
   /* ★ v112 start options dialog */
   'st.titleResume':'You left a run unfinished', 'st.titleFresh':'Ready?',
   'st.metaLv':'Level {n} · {s} pts',
@@ -2001,6 +2011,7 @@ const I18N = {
   'lang.title':'🌐 Select Language', 'lang.using':'Active',
   'win.title':'🎉 Level Clear!', 'win.scoreLabel':'Level score', 'card.go':'Start', 'card.video':'Watch for coins',
   'intro.level':'Level {n}',
+  'skip.btn':'\u{1F4FA} Watch to Skip Level', 'skip.done':'Level {n} skipped',
   'win.next':'Next Level →', 'win.home':'Main Menu',
   'lose.title':'😿 No Space Left',
   'lose.text.gem':'The board jammed up! Watch an ad for fresh blocks, or retry this level.',
@@ -2077,7 +2088,7 @@ const I18N = {
 'ja': {
   _name:'日本語',
   'menu.title':'ビビッドブラスト', 'menu.tagline':'ブロックを消して、宝石を集めよう',
-  'menu.footer':'v162・ビビッドブラスト',
+  'menu.footer':'v163・ビビッドブラスト',
   /* ★ v112 スタート選択ウィンドウ */
   'st.titleResume':'前回の途中データがあります', 'st.titleFresh':'準備はいい？',
   'st.metaLv':'レベル {n} · {s} 点',
@@ -2114,6 +2125,7 @@ const I18N = {
   'lang.title':'🌐 言語を選択', 'lang.using':'使用中',
   'win.title':'🎉 クリア！', 'win.scoreLabel':'スコア', 'card.go':'スタート', 'card.video':'動画でコイン',
   'intro.level':'レベル {n}',
+  'skip.btn':'\u{1F4FA} 動画を見てスキップ', 'skip.done':'レベル {n} をスキップしました',
   'win.next':'次のレベル →', 'win.home':'メニューへ',
   'lose.title':'😿 置き場がない…',
   'lose.text.gem':'盤面が詰まった！広告を見て新しいブロックで続けるか、このレベルに再挑戦しよう。',
@@ -2200,6 +2212,12 @@ let level = 1;
 let goals = [];            // 本關目標 [{gem, need, got}]
 let trayPieces = [];       // 待命區三塊
 let dragState = null;
+/* ★ v163 題目快照（總監 20261012 定案）：一關還沒過之前，失敗重來、回主選單、關掉 App 再回來，
+   都還原同一題 —— 快想出來卻被換題，玩家會很不甘心；也讓「把手機遞給旁邊的人一起想」成立。
+   內容：殘局盤面、開局手牌、本關目標、難度、配色、失敗次數。過關或跳關後作廢。存進帳本存檔。 */
+let levelPuzzle = null;
+const SKIP_AFTER_FAILS = 3;   // ★ v163 同一關連續失敗幾次後，開始卡出現「跳過此關」
+let _failCounted = false;     // ★ v163 同一次嘗試只算一次失敗（救援後再死、機關關二次呼叫 showLose 都不重複計）
 let pendingOpeningHand = null;   // ★ v159 殘局謎題引擎：本關「解答牌＋陪襯牌」暫存，refillTray() 第一次發牌時取用一次即清空
 
 /* ===== 模式系統狀態 ===== */
@@ -2234,11 +2252,10 @@ const MODES = {
   gem: {
     name:'繽紛收集', useGoals:true, useMoves:false, useScore:true,
     setup(lv){
-      // ★ v26：角色池擴為 7 種後，目標種類數改「隨關卡漸進」而非固定值。
-      //        設計考量（留存）：新手若第一關就同時追 5 種，認知負擔過重、傷 honeymoon。
-      //        故前期維持 3 種的溫柔曲線，中期 4 種，後期才抽滿 5 種 → 七隻池隨機組合，
-      //        每次開局角色都不同，製造「這關是誰」的新鮮感。上限 5，且不超過池子總數。
-      //        底層仍是同一行 slice，防死局引擎與核心機制一行未動。
+      /* ★ v163 難度改版 A（總監 20261012 定案）：收集量固定。
+         舊制「關卡越後面收越多、種類 3→4→5、難度係數加乘」讓第 30 關超困難要收約 155 顆，
+         殘局解開後剩下的時間都在重複收集，耐心被磨光。改為每關固定份量，
+         難度改由「這關出什麼題」決定（布局型出題，見 v165）。 */
       const count = Math.min(gemTypesForLevel(lv), GEM_KEYS.length);
       const chosen = [...GEM_KEYS].sort(()=>Math.random()-.5).slice(0, count);
 
@@ -2250,13 +2267,8 @@ const MODES = {
          用「基礎 + 隨關卡遞增」的平滑曲線，不會突然暴衝。 */
       const perType = gemNeedForLevel(lv);
 
-      goals = chosen.map(g=>{
-        // 兩種鑽石各自有 ±15% 的小差異，避免每種都一模一樣、更自然
-        const jitter = 0.85 + Math.random()*0.30;
-        let need = Math.round(perType * jitter * curDiff.goalMul); // ★ 難度係數仍生效
-        need = Math.max(6, need);
-        return { gem:g, need, got:0 };
-      });
+      // ★ v163 固定份量：拿掉 ±15% 隨機與難度係數 goalMul，每種寶石要收的數量完全一樣
+      goals = chosen.map(g=>({ gem:g, need:perType, got:0 }));
       movesLeft = 0; // 不再使用步數
     },
     isWin(){ return goals.every(g=>g.got>=g.need); },
@@ -2282,12 +2294,9 @@ function MODE(){ return MODES[currentMode]; }
    之後想調鬆緊，只改這支函式的數字，其它完全不動。
    ============================================================ */
 function gemNeedForLevel(lv){
-  const base = 8;
-  const early = Math.min(lv, 10) * 0.6;                 // 前 10 關每關 +0.6
-  const mid   = Math.max(0, Math.min(lv,20)-10) * 0.8;  // 11~20 關每關 +0.8
-  const late  = Math.max(0, lv-20) * 0.3;               // 20 關後每關 +0.3（趨緩）
-  const v = base + early + mid + late;
-  return Math.min(Math.round(v), 24);                   // 每種封頂 24
+  // ★ v163 收集量固定（總監定案）：教學期第 1～2 關每種 6 顆，第 3 關起每種 10 顆，不再隨關卡遞增。
+  //   上方 v8 的遞增曲線說明保留作歷史紀錄。
+  return (lv <= 2) ? 6 : 10;
 }
 
 /* ★ v26：本關要抽「幾種」動物目標的漸進曲線（搭配 7 隻角色池）。
@@ -2296,9 +2305,7 @@ function gemNeedForLevel(lv){
    9 關起 → 5 種（抽滿上限，七隻池隨機組合，開局多樣性最大化）
    回傳值仍會在呼叫端用 Math.min(..., GEM_KEYS.length) 夾住，池子再小也不出錯。 */
 function gemTypesForLevel(lv){
-  if(lv <= 3) return 3;
-  if(lv <= 8) return 4;
-  return 5;
+  return 3;   // ★ v163 固定 3 種（總監定案）。上方 v26 的漸進說明保留作歷史紀錄
 }
 
 /* ============================================================
@@ -6571,6 +6578,7 @@ function showWin(){
       }
     }
   }
+  levelPuzzle = null;   // ★ v163 這題已解開，再也不會出現
   saveGame();   // ★ v21 過關即存檔（最佳分/最高關落地）
   clearRun();   // ★ v101 這關已過 → 當局存檔作廢。玩家按「下一關」時 startLevel 會寫入新關卡的乾淨盤面；
                 //   若改按「回主選單」，gem 模式仍有 maxLevelReached 續關徽章兜底，不會失去進度
@@ -6625,6 +6633,11 @@ function showLose(){
   /* ★ v162 存檔挪到這裡：舊版在 _runCount++ 與 _recentScores 寫入「之前」就存檔，
      玩家若在失敗畫面直接關 App，這一局不會被記到，高分救援的判定基準會少一局。
      現在等局數與近局分數都更新完才落地（最佳分 bumpBest 早在對局中即時更新，不受影響）。 */
+  // ★ v163 同一關的失敗次數（跳過此關的門檻）；同一次嘗試只算一次
+  if(!_failCounted && currentMode==='gem' && levelPuzzle && levelPuzzle.level===level){
+    levelPuzzle.fails = (levelPuzzle.fails|0) + 1;
+    _failCounted = true;
+  }
   saveGame();   // ★ v21 失敗也存檔
 
   if(AD_PROFILE === 'blockblast' && !hiRun){
@@ -7945,6 +7958,7 @@ function saveGame(){
       diamonds, bombCount, lastDailyClaim,   // ★ v36 經濟系統（買了東西重開失效 = 客訴，必存）
       goldCoin, adGoldDate, adGoldCount, firstPurchaseUsed, playerName,   // ★ v128 雙貨幣＋暱稱（改名卡已下架，不再存冷卻時間戳）
       lang,                                  // ★ v36 語言偏好
+      levelPuzzle,                           // ★ v163 題目快照（這關沒過之前，離開再回來還是同一題）
       _runCount, _recentScores,              // ★ v125 局數累計與近局手感（不存檔的話關 App 再回來高分判定就重來）
     };
     localStorage.setItem(SAVE_KEY, JSON.stringify(data));
@@ -8010,6 +8024,8 @@ function loadGame(){
     /* ★ v128 舊存檔可能帶 d.lastRenameAt（改名卡冷卻），改名已免費 → 直接忽略，不讀不寫。 */
     if(typeof d.lang==='string' && I18N[d.lang]) lang = d.lang;                                 // ★ v36 語言偏好
     if(typeof d._runCount==='number')       _runCount = Math.max(0, d._runCount|0);              // ★ v125
+    if(d.levelPuzzle && typeof d.levelPuzzle==='object' && typeof d.levelPuzzle.level==='number'
+       && Array.isArray(d.levelPuzzle.board)) levelPuzzle = d.levelPuzzle;                     // ★ v163 題目快照
     if(Array.isArray(d._recentScores))      _recentScores = d._recentScores.filter(x=>Number.isFinite(x)).slice(-adConfig.reviveRecentWindow);
   }catch(e){ /* 壞檔或禁用 → 用預設值，不崩 */ }
 }
@@ -8448,6 +8464,14 @@ function startLevel(){
     ? ((retrySameDiff && curDiff) ? curDiff : difficultyOf(level))
     : { tier:'normal', label:'', trapCap:1, rareBoost:1, goalMul:1, moveMul:1 };
   retrySameDiff = false;
+  _failCounted = false;     // ★ v163 新的一次嘗試
+  /* ★ v163 這關還沒過、而且有快照 → 還原同一題（難度與配色一併還原，畫面一模一樣） */
+  const _snap = (currentMode==='gem' && levelPuzzle && levelPuzzle.mode===currentMode && levelPuzzle.level===level)
+    ? levelPuzzle : null;
+  if(_snap){
+    try{ curDiff = normalizeDiff(JSON.parse(JSON.stringify(_snap.curDiff))); }catch(_){}
+    if(_snap.levelPalette) levelPalette = JSON.parse(JSON.stringify(_snap.levelPalette));
+  }
 
   adRevivesUsed = 0;        // ★ v36 免費救援每關重置（上限 ECON.adReviveCap 次）
   clearStreak = 0;          // ★ v49 連消每關重新起算
@@ -8469,12 +8493,16 @@ function startLevel(){
   initBoard();
   generateGoals();          // 走當前模式的 setup()（會讀 curDiff）
   HZ.syncGoals();           // ★ v32 機關關覆寫目標為 3 種×8。務必早於 refillTray()
+  if(_snap) restoreLevelPuzzle(_snap);   // ★ v163 還原同一題：目標、盤面、開局手牌（下方 generateResidualPuzzle 跳過）
   /* ★ v162 順序修正：殘局出題必須排在「本關目標」與 HZ.active 都定好之後。
      generateResidualPuzzle() 內部用 makePiece() 做解答牌與陪襯牌，而 makePiece()
      會讀 goals（挑寶石顏色）與 HZ.active（決定發光寶石）。v159 放在前面時，
      開局三張牌讀到的是「上一關」的目標與機關狀態 —— 寶石顏色可能是本關根本不收的，
      機關關的開局牌也拿不到發光寶石。兩者都不讀 board，所以挪後不影響出題本身。 */
-  generateResidualPuzzle();  // ★ v159 反向出題引擎：鋪好殘局＋算出保證有解的開局手牌（存進 pendingOpeningHand）
+  if(!_snap){
+    generateResidualPuzzle();  // ★ v159 反向出題引擎：鋪好殘局＋算出保證有解的開局手牌（存進 pendingOpeningHand）
+    captureLevelPuzzle();      // ★ v163 新題目 → 立刻拍快照並存檔，失敗或離開都能回到同一題
+  }
   /* ★ v141 順序修正：舊版 calcCellSize() 跑在 renderGoals() 之前，
      量到的是「上一個模式」還留在畫面上的任務欄高度 —— 這就是每次切模式
      棋盤大小都不一樣的真正原因（無盡←→寶石來回切會一大一小交替）。
@@ -8502,6 +8530,66 @@ function startLevel(){
 }
 
 /* ============================================================
+   ★ v163 題目快照：拍照／還原／跳關
+   ============================================================ */
+function captureLevelPuzzle(){
+  if(currentMode !== 'gem'){ levelPuzzle = null; return; }
+  try{
+    levelPuzzle = {
+      mode: currentMode, level,
+      board: board.map(row=> row.map(c=> c ? { color:c.color, gem:c.gem||null, glow:!!c.glow } : null)),
+      hand: Array.isArray(pendingOpeningHand) ? pendingOpeningHand.map(_serPiece) : null,
+      goals: goals.map(g=>({ gem:g.gem, need:g.need })),
+      curDiff: JSON.parse(JSON.stringify(curDiff)),
+      levelPalette: levelPalette ? JSON.parse(JSON.stringify(levelPalette)) : null,
+      fails: 0,
+    };
+  }catch(_){ levelPuzzle = null; }
+  saveGame();
+}
+function restoreLevelPuzzle(sn){
+  // 目標：份量與種類照快照，進度歸零
+  if(Array.isArray(sn.goals) && sn.goals.length){
+    goals = sn.goals.filter(g=> g && GEMS[g.gem]).map(g=>({ gem:g.gem, need:Math.max(1, g.need|0), got:0 }));
+  }
+  // 盤面：殘局格子照快照鋪回去（資料結構跟玩家自己放的方塊完全一樣）
+  if(Array.isArray(sn.board) && sn.board.length === SIZE){
+    for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++){
+      const o = sn.board[r] && sn.board[r][c];
+      board[r][c] = o ? { color:o.color, gem:(o.gem && GEMS[o.gem]) ? o.gem : null, glow:!!o.glow } : null;
+    }
+  }
+  // 開局手牌：還原成 refillTray() 第一次發牌要取用的暫存（每次都產生全新物件，不共用快照本體）
+  pendingOpeningHand = Array.isArray(sn.hand) ? sn.hand.map(_desPiece).filter(Boolean).map(p=>{ p.used = false; return p; }) : null;
+  if(pendingOpeningHand && !pendingOpeningHand.length) pendingOpeningHand = null;
+}
+/* 跳過此關：同一關連續失敗 SKIP_AFTER_FAILS 次後才開放。
+   總監定案：看一支影片才能跳（自願式廣告）；跳過不給金幣、不給聯賽花朵，但關卡照樣前進。 */
+function canSkipLevel(){
+  return currentMode==='gem' && !!levelPuzzle && levelPuzzle.level===level
+      && (levelPuzzle.fails|0) >= SKIP_AFTER_FAILS;
+}
+function refreshSkipBtn(){
+  const b = document.getElementById('startSkipBtn');
+  if(b) b.classList.toggle('show', startCardOpen && canSkipLevel());
+}
+function skipLevel(){
+  if(!startCardOpen || !canSkipLevel()) return;
+  // ===== 商業接口：激勵廣告「跳過此關」=====
+  // TODO: 播放激勵廣告，SDK 完成 callback 內才執行下面的跳關（現為模擬直接放行，與其他激勵廣告同一寫法）
+  const skipped = level;
+  levelPuzzle = null;                          // 這題作廢，下一關出新題
+  if(level+1 > maxLevelReached) maxLevelReached = level+1;   // 進度照樣前進（續關徽章跟著走）
+  score = levelStartScore;                     // 這關沒有成績：不給分、不給金幣
+  level++;
+  retrySameDiff = false;
+  clearRun();
+  saveGame();
+  startLevel();                                // 直接換成下一關的開始卡（不經過強制過場廣告：玩家剛看完影片）
+  artToast('startToast', T('skip.done', {n:skipped}));
+}
+
+/* ============================================================
    ★ v154 開始前卡片
    內容：「第 N 關」＋一行難度名（白／綠／藍／紅）。（★ v161 計時、無盡已移除）
    點綠鈕放行；紫鈕回主選單；橘鈕看影片領金幣（沿用 watchAdForGold，同一份每日上限）。
@@ -8521,12 +8609,14 @@ function showStartCard(){
   }
   refreshArtAria(); refreshArtVideoBtns();
   card.classList.add('show');
+  refreshSkipBtn();          // ★ v163 連續失敗滿 3 次才出現「跳過此關」
 }
 /* 玩家點「開始」：降旗、放行排隊中的計時器（開場喊話等） */
 function closeStartCard(){
   if(!startCardOpen) return;
   startCardOpen = false;
   const card = document.getElementById('startCard'); if(card) card.classList.remove('show');
+  refreshSkipBtn();
   HZ.last = performance.now();   // 氣球引擎的 dt 基準對齊「現在」，不吃到卡片停留的時間
   const q = startCardQueue.splice(0);
   q.forEach(f=>{ try{ f(); }catch(_){} });
@@ -8677,6 +8767,7 @@ document.getElementById('winHomeBtn').onclick = goHome;
 document.getElementById('startGoBtn').onclick   = closeStartCard;
 document.getElementById('startHomeBtn').onclick = goHome;
 document.getElementById('startVideoBtn').onclick = ()=>artVideoGold('startToast');
+document.getElementById('startSkipBtn').onclick = skipLevel;   // ★ v163
 document.getElementById('winVideoBtn').onclick   = ()=>artVideoGold('winToast');
 document.getElementById('loseHomeBtn').onclick = ()=>{ hideMiniLose(); goHome(); };
 document.getElementById('homeBtn').onclick = ()=>{ closeGear(); goHome(); };
