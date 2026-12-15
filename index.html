@@ -4471,9 +4471,9 @@ const TRAP_RULES = {
   // depth＝陷阱深度（要連續放對幾塊，3 的倍數）；bad＝第一步會死的比例區間
   chill:  { depth:3, bad:[0.45, 0.75] },   // 一般（總監定案 3 塊）
   normal: { depth:6, bad:[0.50, 0.80] },   // 普通（總監定案 6 塊）
-  spike:  { depth:6, bad:[0.50, 0.80] },   // 難 ── 暫定同普通，等總監定案
-  hard:   { depth:6, bad:[0.50, 0.80] },   // 困難 ── 暫定同普通，等總監定案
-  boss:   { depth:6, bad:[0.50, 0.80] },   // 超困難 ── 暫定同普通，等總監定案
+  spike:  { depth:9,  bad:[0.55, 0.85] },  // 難（總監定 9 塊）
+  hard:   { depth:12, bad:[0.60, 0.90] },  // 困難（總監定 12 塊）
+  boss:   { depth:15, bad:[0.65, 0.90] },  // 超困難（總監定 15 塊）
 };
 const TRAP_BUDGET_MS = 220;     // 出題時間上限（手機上開關卡時不該卡頓）
 const TRAP_NODE_CAP  = 200000;  // 單題搜尋上限，超過就換一題
@@ -4585,7 +4585,7 @@ function trapFindSafeMove(){
   const toCells = p => p.cells.map(c=>[c.r, c.c]);
   const hand0 = live.map(o=> trapShapeInfo(toCells(o.p)));
   const later = (Array.isArray(trapQueue) ? trapQueue : []).map(h=> h.map(i=> trapShapeInfo(SHAPE_LIB[i].cells)));
-  const S = trapMakeSolver([hand0, ...later], 60000);
+  const S = trapMakeSolver([hand0, ...later], TRAP_NODE_CAP);   // 深陷阱（12、15 塊）要搜得夠深，提示才可靠
   const rows = _boardToBits();
   let safe = null;
   for(let k=0;k<hand0.length;k++){
@@ -4594,11 +4594,12 @@ function trapFindSafeMove(){
       const nx = trapPlace(rows, info, r, c);
       if(!nx) continue;
       if(!S.solvable(nx.rows, 0, 1<<k)) continue;
+      if(S.capped()) return null;   // 搜不完就不亂指，交回舊提示
       if(nx.lines > 0) return { p: live[k].p, r, c };
       if(!safe) safe = { p: live[k].p, r, c };
     }
   }
-  return safe;
+  return S.capped() ? null : safe;
 }
 function _boardToBits(){
   const rows = new Array(SIZE).fill(0);
