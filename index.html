@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<title>繽紛樂 v166</title>
-<meta property="og:title" content="繽紛樂 v166">
+<title>繽紛樂 v167</title>
+<meta property="og:title" content="繽紛樂 v167">
 <meta name="google" content="notranslate">
 <meta property="og:description" content="VIVID BLAST 繽紛樂 放方塊・消整排・看花開！台灣獨立製作">
 <meta property="og:type" content="website">
@@ -1317,7 +1317,7 @@
   <!-- ★ v112 SVG 選單容器：內容由 buildMenuSVG() 以座標繪製 -->
   <div id="menuSvgHost"></div>
 
-  <div class="footer-note" id="footerNote" data-i18n="menu.footer">v166・繽紛樂</div>
+  <div class="footer-note" id="footerNote" data-i18n="menu.footer">v167・繽紛樂</div>
 </div>
 
 <!-- ★ v112 開局選項視窗：取代首頁的「繼續上一局」卡片，把選擇挪到玩家真的要開局的那一刻 -->
@@ -1801,7 +1801,7 @@
       src: String(ev.filename || '').slice(0, 120),
       line: ev.lineno || 0, col: ev.colno || 0,
       stack: ev.error && ev.error.stack ? String(ev.error.stack).slice(0, MAX_STACK) : '',
-      ver: 'v166',
+      ver: 'v167',
     });
   });
 
@@ -1813,7 +1813,7 @@
       msg: String((reason && reason.message) || reason || '(無訊息)').slice(0, 200),
       src: '', line: 0, col: 0,
       stack: reason && reason.stack ? String(reason.stack).slice(0, MAX_STACK) : '',
-      ver: 'v166',
+      ver: 'v167',
     });
   });
 
@@ -1855,7 +1855,7 @@ const I18N = {
 'zh-Hant': {
   _name:'繁體中文',
   'menu.title':'繽紛樂', 'menu.tagline':'消除方塊。收集寶石',
-  'menu.footer':'v166・繽紛樂',
+  'menu.footer':'v167・繽紛樂',
   /* ★ v112 開局選項視窗（取代首頁的「繼續上一局」卡片） */
   'st.titleResume':'上次還有一局沒下完', 'st.titleFresh':'準備好了嗎',
   'st.metaLv':'第 {n} 關 · {s} 分',
@@ -1908,8 +1908,8 @@ const I18N = {
   'mini.title':'再接再厲', 'mini.retry':'再來一局', 'mini.home':'主選單',
   'mini.score':'本局 {s} 分',
   'hi.newRecord':'🎉 新紀錄！', 'hi.hot':'🔥 手感正熱！', 'hi.close':'✨ 差一點就破紀錄！',
-  'hi.text':'這一局打得真好。還有一次機會延續它 —— 或就這樣把成績留下。',
-  'hi.keep':'保留這個成績',
+  'hi.text':'這一局打得真好，還有一次機會延續它。這關要過了，分數才會記成本關紀錄。',
+  'hi.keep':'重新挑戰這關',
   'revive.ad.balloon':'📺 看廣告救援（藍線退回一半）', 'revive.ad.board':'📺 看廣告救援（清出空間換新方塊）',
   'revive.free':'本關免費救援還剩 {n} 次',
   'revive.bomb':'💣 用炸彈救援（擁有 {n} 顆）', 'revive.bombHint':'免費救援用完了，炸彈直接續命、免看廣告',
@@ -1974,7 +1974,7 @@ const I18N = {
 'en': {
   _name:'English',
   'menu.title':'Vivid Blast', 'menu.tagline':'Clear blocks. Collect gems.',
-  'menu.footer':'v166 · Vivid Blast',
+  'menu.footer':'v167 · Vivid Blast',
   /* ★ v112 start options dialog */
   'st.titleResume':'You left a run unfinished', 'st.titleFresh':'Ready?',
   'st.metaLv':'Level {n} · {s} pts',
@@ -2020,8 +2020,8 @@ const I18N = {
   'mini.title':'Nice try!', 'mini.retry':'Play again', 'mini.home':'Menu',
   'mini.score':'This round: {s}',
   'hi.newRecord':'🎉 New record!', 'hi.hot':'🔥 You\'re on fire!', 'hi.close':'✨ So close to your best!',
-  'hi.text':'That was a great run. You have one chance to keep it going \u2014 or bank the score as it is.',
-  'hi.keep':'Keep this score',
+  'hi.text':'That was a great run, and you have one chance to keep it going. The score only counts as this level\'s record once you clear it.',
+  'hi.keep':'Retry this level',
   'revive.ad.balloon':'📺 Watch Ad to Rescue (rewind 50%)', 'revive.ad.board':'📺 Watch Ad to Rescue (clear space)',
   'revive.free':'{n} free rescue(s) left this level',
   'revive.bomb':'💣 Bomb Rescue (you have {n})', 'revive.bombHint':'Free rescues used up — a bomb revives you instantly, no ad',
@@ -2088,7 +2088,7 @@ const I18N = {
 'ja': {
   _name:'日本語',
   'menu.title':'ビビッドブラスト', 'menu.tagline':'ブロックを消して、宝石を集めよう',
-  'menu.footer':'v166・ビビッドブラスト',
+  'menu.footer':'v167・ビビッドブラスト',
   /* ★ v112 スタート選択ウィンドウ */
   'st.titleResume':'前回の途中データがあります', 'st.titleFresh':'準備はいい？',
   'st.metaLv':'レベル {n} · {s} 点',
@@ -2134,8 +2134,8 @@ const I18N = {
   'mini.title':'もう一回！', 'mini.retry':'もう一局', 'mini.home':'メニュー',
   'mini.score':'今回 {s} 点',
   'hi.newRecord':'🎉 新記録！', 'hi.hot':'🔥 絶好調！', 'hi.close':'✨ ベストまであと少し！',
-  'hi.text':'すごい一局だった。続けるチャンスがもう一回だけある \u2014 このまま記録を残してもいい。',
-  'hi.keep':'この記録を残す',
+  'hi.text':'すごい一局だった。続けるチャンスがもう一回だけある。クリアして初めてこのステージの記録になる。',
+  'hi.keep':'このステージに再挑戦',
   'revive.ad.balloon':'📺 広告を見て復活（ラインが半分戻る）', 'revive.ad.board':'📺 広告を見て復活（スペース確保）',
   'revive.free':'このレベルの無料復活：残り {n} 回',
   'revive.bomb':'💣 ボムで復活（所持 {n} 個）', 'revive.bombHint':'無料復活は使い切り。ボムなら広告なしで即復活！',
@@ -4449,7 +4449,225 @@ function rollLineCount(tier){
   return 1;   // chill / normal 固定 1 條
 }
 
+
+/* ============================================================
+   ★ v167 布局陷阱引擎（取代 v159 的「送分題」開局）
+   ------------------------------------------------------------
+   v159 的開局：把補缺口的那一塊直接發在手上，形狀剛好對上縫，不用想就會放。
+   總監要的是「看起來好解、走錯一步就毀了盤面」—— 這一版改成：
+   ① 盤面照舊用「即將完成的行/列＋隨機填充」鋪（密度沿用 PREFILL_RULES，
+      那條一放就消的行就是「看起來好解」的誘餌）。
+   ② 開局手牌不再量身訂做，而是從一般牌池抽；接下來幾手也先排好（陷阱深度）。
+   ③ 用解題器把「第一步所有放法」都走到底，算出有幾成會死（bad）。
+      只收：有解、會死的比例落在這個難度的區間內、而且至少有一個
+      「會立刻消行、看起來很爽」的第一步其實是死路（誘餌）。
+   ④ 陷阱深度＝要連續放對幾塊：一般 3 塊（開局這一手）、普通 6 塊（開局＋下一手）。
+   ⑤ 公平發牌鐵律不變：排好的下一手發牌時，只要有任何一塊在當下放不下，
+      就整手作廢、改回 makeBalancedTrio() 的公平發牌（解題器也照這條規則算，
+      所以「被發死牌」永遠不算進陷阱裡）。
+   ⑥ 時間預算內找不到符合的題目 → 用找到最接近的；連有解的都沒有 → 退回 v159 舊引擎。
+   ============================================================ */
+const TRAP_RULES = {
+  // depth＝陷阱深度（要連續放對幾塊，3 的倍數）；bad＝第一步會死的比例區間
+  chill:  { depth:3, bad:[0.45, 0.75] },   // 一般（總監定案 3 塊）
+  normal: { depth:6, bad:[0.50, 0.80] },   // 普通（總監定案 6 塊）
+  spike:  { depth:6, bad:[0.50, 0.80] },   // 難 ── 暫定同普通，等總監定案
+  hard:   { depth:6, bad:[0.50, 0.80] },   // 困難 ── 暫定同普通，等總監定案
+  boss:   { depth:6, bad:[0.50, 0.80] },   // 超困難 ── 暫定同普通，等總監定案
+};
+const TRAP_BUDGET_MS = 220;     // 出題時間上限（手機上開關卡時不該卡頓）
+const TRAP_NODE_CAP  = 200000;  // 單題搜尋上限，超過就換一題
+const TRAP_POOL = SHAPE_LIB.filter(s=> s.tier !== 'rare');   // 陷阱手牌不出救命小牌
+let trapQueue = [];             // 排好的後續手牌：[[SHAPE_LIB 索引×3], ...]，refillTray 依序取用
+
+/* ★ v167 布局陷阱引擎核心（純函式，不碰 DOM、不碰全域盤面）
+   盤面用 8 個整數表示：rows[r] 的第 c 位元＝第 r 列第 c 欄有方塊。 */
+function trapShapeInfo(cells){
+  const h = Math.max(...cells.map(([r])=>r)) + 1;
+  const w = Math.max(...cells.map(([,c])=>c)) + 1;
+  const masks = new Array(h).fill(0);
+  cells.forEach(([r,c])=>{ masks[r] |= (1<<c); });
+  return { h, w, masks, n: cells.length };
+}
+const TRAP_FULL = (1<<8) - 1;
+/* 放一塊（含消行消列），回傳新盤面與消掉幾條；放不下回傳 null */
+function trapPlace(rows, info, r, c){
+  if(r + info.h > 8 || c + info.w > 8) return null;
+  for(let i=0;i<info.h;i++) if(rows[r+i] & (info.masks[i]<<c)) return null;
+  const out = rows.slice();
+  for(let i=0;i<info.h;i++) out[r+i] |= (info.masks[i]<<c);
+  let colFull = TRAP_FULL, lines = 0;
+  for(let i=0;i<8;i++) colFull &= out[i];
+  const rowFull = [];
+  for(let i=0;i<8;i++) if(out[i] === TRAP_FULL) rowFull.push(i);
+  if(rowFull.length || colFull){
+    rowFull.forEach(i=>{ out[i] = 0; });
+    if(colFull){ for(let i=0;i<8;i++) out[i] &= ~colFull; }
+    lines = rowFull.length;
+    for(let b=colFull; b; b &= b-1) lines++;
+  }
+  return { rows: out, lines };
+}
+function trapFits(rows, info){
+  for(let r=0;r+info.h<=8;r++) for(let c=0;c+info.w<=8;c++){
+    let ok = true;
+    for(let i=0;i<info.h;i++) if(rows[r+i] & (info.masks[i]<<c)){ ok = false; break; }
+    if(ok) return true;
+  }
+  return false;
+}
+/* 解題：hands = [[info,info,info], [info,info,info], ...]
+   成功＝依序把每一手三塊全部放完。換下一手時，若新的一手有任何一塊「發牌當下就放不下」，
+   遊戲會改走公平發牌（不發死牌），所以這條路算「逃出陷阱」＝成功。
+   回傳：M＝第一手所有合法落點數、G＝其中能走到底的落點數、
+        lureBad＝會立刻消行、但走下去會死的第一步數、nodes＝搜尋節點數（效能用）。 */
+function trapMakeSolver(hands, nodeCap){
+  const memo = new Map();
+  let nodes = 0, capped = false;
+  function key(rows, hi, used){ return rows.join(',') + '|' + hi + '|' + used; }
+  function solvable(rows, hi, used){
+    if(capped) return true;
+    const hand = hands[hi];
+    if(used === (1<<hand.length) - 1){
+      if(hi + 1 >= hands.length) return true;
+      const nh = hands[hi+1];
+      if(!nh.every(p=>trapFits(rows, p))) return true;   // 公平發牌會接手 → 不算陷阱
+      return solvable(rows, hi+1, 0);
+    }
+    const k = key(rows, hi, used);
+    const m = memo.get(k);
+    if(m !== undefined) return m;
+    if(++nodes > nodeCap){ capped = true; return true; }
+    let ok = false;
+    for(let pi=0; pi<hand.length && !ok; pi++){
+      if(used & (1<<pi)) continue;
+      const info = hand[pi];
+      for(let r=0; r+info.h<=8 && !ok; r++) for(let c=0; c+info.w<=8 && !ok; c++){
+        const nx = trapPlace(rows, info, r, c);
+        if(nx && solvable(nx.rows, hi, used | (1<<pi))) ok = true;
+      }
+    }
+    memo.set(k, ok);
+    return ok;
+  }
+  return { solvable, nodes:()=>nodes, capped:()=>capped };
+}
+function trapSolve(rows0, hands, nodeCap){
+  const S = trapMakeSolver(hands, nodeCap);
+  const solvable = S.solvable;
+  let M = 0, G = 0, lureAll = 0, lureBad = 0;
+  const first = hands[0];
+  const seen = new Set();
+  for(let pi=0; pi<first.length; pi++){
+    const info = first[pi];
+    for(let r=0; r+info.h<=8; r++) for(let c=0; c+info.w<=8; c++){
+      const nx = trapPlace(rows0, info, r, c);
+      if(!nx) continue;
+      // 同形狀的兩塊放在同一處結果一樣，只算一次
+      const sig = pi + ':' + nx.rows.join(',');
+      if(seen.has(sig)) continue;
+      seen.add(sig);
+      M++;
+      const good = solvable(nx.rows, 0, 1<<pi);
+      if(good) G++;
+      if(nx.lines > 0){ lureAll++; if(!good) lureBad++; }
+    }
+  }
+  return { M, G, lureAll, lureBad, nodes:S.nodes(), capped:S.capped() };
+}
+
+/* ★ v167 提示用：在「手上剩下的牌＋排好的陷阱手牌」都放得完的前提下找一步。
+   舊提示只找「能消行」的落點 —— 布局陷阱裡那正是誘餌，看廣告換來的提示反而帶玩家走進死路。
+   優先：安全且能消行 → 安全 → 找不到安全步（已是死局）回傳 null，交給舊邏輯。 */
+function trapFindSafeMove(){
+  const live = trayPieces.map((p,i)=>({p,i})).filter(o=> !o.p.used);
+  if(!live.length) return null;
+  const toCells = p => p.cells.map(c=>[c.r, c.c]);
+  const hand0 = live.map(o=> trapShapeInfo(toCells(o.p)));
+  const later = (Array.isArray(trapQueue) ? trapQueue : []).map(h=> h.map(i=> trapShapeInfo(SHAPE_LIB[i].cells)));
+  const S = trapMakeSolver([hand0, ...later], 60000);
+  const rows = _boardToBits();
+  let safe = null;
+  for(let k=0;k<hand0.length;k++){
+    const info = hand0[k];
+    for(let r=0; r+info.h<=SIZE; r++) for(let c=0; c+info.w<=SIZE; c++){
+      const nx = trapPlace(rows, info, r, c);
+      if(!nx) continue;
+      if(!S.solvable(nx.rows, 0, 1<<k)) continue;
+      if(nx.lines > 0) return { p: live[k].p, r, c };
+      if(!safe) safe = { p: live[k].p, r, c };
+    }
+  }
+  return safe;
+}
+function _boardToBits(){
+  const rows = new Array(SIZE).fill(0);
+  for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++) if(board[r][c]) rows[r] |= (1<<c);
+  return rows;
+}
+function _clearBoardData(){ for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++) board[r][c] = null; }
+
 function generateResidualPuzzle(){
+  if(currentMode !== 'gem'){ pendingOpeningHand = null; trapQueue = []; return; }
+  const rule = PREFILL_RULES[curDiff.tier];
+  const tr = TRAP_RULES[curDiff.tier];
+  if(!rule || !tr){ generateResidualPuzzleLegacy(); return; }
+  const [lo, hi] = tr.bad;
+  const nHands = Math.max(1, Math.round(tr.depth / 3));
+  const t0 = Date.now();
+  let best = null;
+  while(Date.now() - t0 < TRAP_BUDGET_MS){
+    _clearBoardData();
+    const target = rule.target[0] + rand(rule.target[1]-rule.target[0]+1);
+    const lineCount = rollLineCount(curDiff.tier);
+    const orientation = Math.random()<0.5 ? 'row' : 'col';
+    const idxPool = [...Array(SIZE).keys()];
+    for(let i=idxPool.length-1;i>0;i--){ const j=rand(i+1); [idxPool[i],idxPool[j]]=[idxPool[j],idxPool[i]]; }
+    const reserved = new Set();
+    let usedByLines = 0;
+    idxPool.slice(0, lineCount).forEach(idx=>{
+      const { gap } = buildLinePuzzle(orientation, idx, reserved);
+      usedByLines += (SIZE - gap.length);
+    });
+    dropFillerBlocks(Math.max(0, target - usedByLines), reserved);
+    const rows = _boardToBits();
+    // 開局這一手：三塊都必須「當下放得下」（公平發牌鐵律）
+    const hand0 = [];
+    for(let g=0; hand0.length<3 && g<60; g++){
+      const def = pickWeightedShape(TRAP_POOL);
+      if(trapFits(rows, trapShapeInfo(def.cells))) hand0.push(def);
+    }
+    if(hand0.length < 3) continue;
+    const handsDef = [hand0];
+    for(let h=1; h<nHands; h++) handsDef.push([0,1,2].map(()=>pickWeightedShape(TRAP_POOL)));
+    const res = trapSolve(rows, handsDef.map(hd=>hd.map(d=>trapShapeInfo(d.cells))), TRAP_NODE_CAP);
+    if(res.capped || res.G === 0 || res.M === 0) continue;
+    const bad = 1 - res.G / res.M;
+    const dist = bad < lo ? lo - bad : (bad > hi ? bad - hi : 0);
+    const sc = -dist + (res.lureBad > 0 ? 0.05 : 0);
+    if(!best || sc > best.sc){
+      best = { sc, bad, handsDef, grid: board.map(row=> row.map(c=> c ? { color:c.color, gem:null, glow:false } : null)) };
+    }
+    if(dist === 0 && res.lureBad > 0) break;
+  }
+  if(!best){ _clearBoardData(); generateResidualPuzzleLegacy(); return; }
+  for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++) board[r][c] = best.grid[r][c];
+  pendingOpeningHand = best.handsDef[0].map(def=> makePiece(def));
+  trapQueue = best.handsDef.slice(1).map(hd=> hd.map(d=> SHAPE_LIB.indexOf(d)));
+}
+
+/* 從排好的陷阱手牌取下一手。發牌當下有任何一塊放不下 → 整串作廢，交還公平發牌 */
+function takeTrapHand(){
+  if(!Array.isArray(trapQueue) || !trapQueue.length) return null;
+  const ids = trapQueue.shift();
+  const defs = (ids||[]).map(i=> SHAPE_LIB[i]).filter(Boolean);
+  if(defs.length !== 3){ trapQueue = []; return null; }
+  const pieces = defs.map(d=> makePiece(d));
+  if(!pieces.every(p=> pieceFitsSomewhere(p))){ trapQueue = []; return null; }
+  return pieces;
+}
+
+function generateResidualPuzzleLegacy(){
   if(currentMode !== 'gem'){ pendingOpeningHand = null; return; }   // ★ 其他模式先不動（沿用難度系統既有原則，總監已定案）
   const rule = PREFILL_RULES[curDiff.tier];
   if(!rule){ pendingOpeningHand = null; return; }   // 保底：萬一 tier 名稱對不上，寧可空盤也不要炸掉
@@ -5722,8 +5940,11 @@ function makePiece(forceDef){
     if(Math.random() < gemRate){
       // ★ v63：目標偏向 60% → 50%。配合鑲嵌率調降，非目標寶石占比提高，
       //        玩家得辨認「哪行有我要的」再下手，收集才有選擇的樂趣。
-      if(Math.random()<0.5 && goals.length){
-        gem = pick(goals).gem;
+      // ★ v167：已開花（收滿）的花盆不再分走寶石，只往還沒開的花盆偏向。
+      //        舊版 pick(goals) 不分開沒開，最後一盆常要空等；全部開完就回到隨機。
+      const _open = goals.filter(g=>g.got<g.need);
+      if(Math.random()<0.5 && _open.length){
+        gem = pick(_open).gem;
       } else {
         gem = pick(GEM_KEYS);
       }
@@ -5754,9 +5975,12 @@ function refillTray(){
   // ★ v159：本關第一次發牌，若殘局引擎已準備好「解答牌＋陪襯牌」就直接採用
   //   （保證能解開開局的殘局），用過一次立刻清空——之後每一次補牌
   //   （玩家用掉手上的牌）完全走原本的公平發牌 makeBalancedTrio()，一字不改。
+  const _trapHand = pendingOpeningHand ? null : takeTrapHand();   // ★ v167 布局陷阱：排好的後續手牌（放不下就自動交還公平發牌）
   if(pendingOpeningHand){
     trayPieces = pendingOpeningHand;
     pendingOpeningHand = null;
+  } else if(_trapHand){
+    trayPieces = _trapHand;
   } else {
     trayPieces = makeBalancedTrio();
   }
@@ -6720,10 +6944,11 @@ function showLose(){
      舊寫法先把這局分數塞進 _recentScores，isHighScoreRun() 裡的中位數
      比較時池子已經含有這局自己——等於拿分數跟「包含它自己」的基準比，
      統計上不成立。判定完才寫入，池子永遠只反映「這局之前」的手感。 */
-  const hiRun = (AD_PROFILE === 'blockblast') && !HZ.loseNow && isHighScoreRun(score);
+  const runSc = loseRunScore();   // ★ v167 本關實得（收集模式）；無盡模式＝本局分數
+  const hiRun = (AD_PROFILE === 'blockblast') && !HZ.loseNow && isHighScoreRun(runSc);
   _reviveOffered = hiRun;
   if(m.useScore){
-    _recentScores.push(score);
+    _recentScores.push(runSc);
     if(_recentScores.length > adConfig.reviveRecentWindow) _recentScores.shift();
   }
   /* ★ v162 存檔挪到這裡：舊版在 _runCount++ 與 _recentScores 寫入「之前」就存檔，
@@ -6754,13 +6979,13 @@ function showLose(){
   })();
   const _rt = document.getElementById('retryBtn');
   if(hiRun){
-    const best = _runStartBest;   // ★ v166 與 isHighScoreRun 同一把尺：跟開局前的舊紀錄比，不跟這一局自己比
-    const isNew = best > 0 && score > best;
+    const best = loseBestRef();   // ★ v167 與 isHighScoreRun 同一把尺：收集模式比本關紀錄（失敗不寫入紀錄，所以這裡不會自己跟自己比）
+    const isNew = best > 0 && runSc > best;
     document.getElementById('loseTitle').textContent =
-      isNew ? T('hi.newRecord') : ((best > 0 && score >= best*0.9) ? T('hi.close') : T('hi.hot'));   // ★ v166 還沒有舊紀錄時不說「差一點破紀錄」
+      isNew ? T('hi.newRecord') : ((best > 0 && runSc >= best*0.9) ? T('hi.close') : T('hi.hot'));   // ★ v166 還沒有舊紀錄時不說「差一點破紀錄」
     document.getElementById('loseText').textContent = T('hi.text');
-    if(_cs){ _cs.textContent = score.toLocaleString(); _cs.classList.remove('hide'); }
-    // 「放棄」是負面的；「保留成績」讓收手也成為一個正面選擇
+    if(_cs){ _cs.textContent = runSc.toLocaleString(); _cs.classList.remove('hide'); }   // ★ v167 顯示本關實得，與大分數一致
+    // ★ v167 這顆按鈕實際做的是「扣回本關分數、重打這一關」（retryBtn），文字照實寫，不再說「保留成績」
     if(_rt) _rt.textContent = T('hi.keep');
     _loseOv().classList.add('celebrate');   // ★ v125 背景模糊：能續命就不該看得見殘局
   } else {
@@ -6783,7 +7008,7 @@ function showMiniLose(){
   const sc = document.getElementById('miniScore');
   const m2 = MODE();
   if(sc) sc.textContent = (m2 && m2.useScore)
-    ? T('mini.score', {s:score.toLocaleString()}) : T('mini.title');
+    ? T('mini.score', {s:loseRunScore().toLocaleString()}) : T('mini.title');   // ★ v167 本關實得
   el.classList.add('show');
 }
 function hideMiniLose(){
@@ -6801,6 +7026,8 @@ function watchAdForHint(){
   doHint();
 }
 function doHint(){
+  // ★ v167 先找「走下去不會死」的一步（布局陷阱裡，能消行的那步常常是誘餌）
+  try{ const sm = trapFindSafeMove(); if(sm){ highlightHint(sm.p, sm.r, sm.c); return; } }catch(_){}
   // 自動幫玩家找一個能消除整排的最佳落點並高亮
   for(const p of trayPieces){
     if(p.used) continue;
@@ -8064,7 +8291,7 @@ function saveGame(){
       goldCoin, adGoldDate, adGoldCount, firstPurchaseUsed, playerName,   // ★ v128 雙貨幣＋暱稱（改名卡已下架，不再存冷卻時間戳）
       lang,                                  // ★ v36 語言偏好
       levelPuzzle,                           // ★ v163 題目快照（這關沒過之前，離開再回來還是同一題）
-      _runCount, _recentScores,              // ★ v125 局數累計與近局手感（不存檔的話關 App 再回來高分判定就重來）
+      _runCount, _recentScores, _recentKind:'level',   // ★ v167 近局分數改記「本關實得」（舊存檔的累積分不沿用）；★ v125 局數累計與近局手感（不存檔的話關 App 再回來高分判定就重來）
     };
     localStorage.setItem(SAVE_KEY, JSON.stringify(data));
   }catch(e){ /* 隱私模式/預覽環境禁用 → 靜默退回記憶體模式 */ }
@@ -8131,7 +8358,7 @@ function loadGame(){
     if(typeof d._runCount==='number')       _runCount = Math.max(0, d._runCount|0);              // ★ v125
     if(d.levelPuzzle && typeof d.levelPuzzle==='object' && typeof d.levelPuzzle.level==='number'
        && Array.isArray(d.levelPuzzle.board)) levelPuzzle = d.levelPuzzle;                     // ★ v163 題目快照
-    if(Array.isArray(d._recentScores))      _recentScores = d._recentScores.filter(x=>Number.isFinite(x)).slice(-adConfig.reviveRecentWindow);
+    if(Array.isArray(d._recentScores) && d._recentKind === 'level') _recentScores = d._recentScores.filter(x=>Number.isFinite(x)).slice(-adConfig.reviveRecentWindow);
   }catch(e){ /* 壞檔或禁用 → 用預設值，不崩 */ }
 }
 
@@ -8247,6 +8474,7 @@ function saveRun(){
       mode: currentMode, level, score,
       board: board.map(row=> row.map(cell=> cell ? { color:cell.color, gem:cell.gem||null, glow:!!cell.glow } : null)),
       tray: trayPieces.map(_serPiece),
+      trapQueue: Array.isArray(trapQueue) ? trapQueue.map(h=> h.slice()) : [],   // ★ v167 中途離開再回來，排好的陷阱手牌不能不見
       goals: goals.map(g=>({ gem:g.gem, need:g.need, got:g.got })),
       winStreak, curDiff, levelStartScore, movesLeft,
       clearStreak, lastMilestone, adRevivesUsed,
@@ -8334,6 +8562,7 @@ function resumeRun(){
     }
   }
   trayPieces = d.tray.map(_desPiece).filter(Boolean);
+  trapQueue = _sanQueue(d.trapQueue);   // ★ v167
   _trayKeys = ['\u0000','\u0000','\u0000'];   // ★ v113 還原對局＝整組換牌，指紋快取一律作廢，不容許任何一槽被「指紋沒變」跳過
 
   // 進對局畫面
@@ -8509,13 +8738,18 @@ function shouldShowInterstitial(){
    ⚠ 刻意「不」加冷卻閘：救援視窗是玩家的權利，不是打擾。
    壓抑一個玩家想要的東西，比多顯示一次更傷 ——
    高分卻不被問「要不要救」，玩家會覺得被剝奪，不會覺得清爽。 */
+/* ★ v167 失敗畫面的尺：收集模式的大分數、過關卡、本關紀錄都是「本關實得」，
+   失敗畫面卻拿「進場累積分」去比「生涯累積最佳」—— 打到後面幾關，隨便一死都在跳新紀錄。
+   改成同一把尺：本關實得 vs 本關紀錄。無盡模式沒有關卡，維持原樣。 */
+function loseRunScore(){ return modeUsesLevelBest(currentMode) ? Math.max(0, score - levelStartScore) : score; }
+function loseBestRef(){ return modeUsesLevelBest(currentMode) ? getLevelBest(currentMode, level) : _runStartBest; }
 function isHighScoreRun(sc){
   const m = MODE();
   if(!m || !m.useScore) return false;
   /* ★ v166 修「新玩家第一次失敗就跳新紀錄」：舊版用 getBest()，但它在對局中已被 bumpBest() 即時改成
      這一局自己的分數，等於自己跟自己比，只要這局是生涯最高就永遠成立。
      改用開局當下記下的舊紀錄 _runStartBest（enterMode／resumeRun 設定）。 */
-  const best = _runStartBest;
+  const best = loseBestRef();   // ★ v167 收集模式跟「本關紀錄」比（與大分數、過關卡同一把尺）；無盡仍用開局前舊紀錄
 
   /* ★ v125 修正（實機回報）：破個人紀錄是「絕對事件」，不受保護期限制。
      v125 的 bug —— 玩家換上新版後 _runCount 從 0 起算，
@@ -8625,6 +8859,7 @@ function startLevel(){
   initBoard();
   generateGoals();          // 走當前模式的 setup()（會讀 curDiff）
   HZ.syncGoals();           // ★ v32 機關關覆寫目標為 3 種×8。務必早於 refillTray()
+  trapQueue = [];                        // ★ v167 新的一次嘗試：陷阱手牌重排（快照還原會再填回）
   if(_snap) restoreLevelPuzzle(_snap);   // ★ v163 還原同一題：目標、盤面、開局手牌（下方 generateResidualPuzzle 跳過）
   /* ★ v162 順序修正：殘局出題必須排在「本關目標」與 HZ.active 都定好之後。
      generateResidualPuzzle() 內部用 makePiece() 做解答牌與陪襯牌，而 makePiece()
@@ -8673,6 +8908,7 @@ function captureLevelPuzzle(){
       mode: currentMode, level,
       board: board.map(row=> row.map(c=> c ? { color:c.color, gem:c.gem||null, glow:!!c.glow } : null)),
       hand: Array.isArray(pendingOpeningHand) ? pendingOpeningHand.map(_serPiece) : null,
+      queue: Array.isArray(trapQueue) ? trapQueue.map(h=> h.slice()) : [],   // ★ v167 陷阱後續手牌（重打同一題要一模一樣）
       goals: goals.map(g=>({ gem:g.gem, need:g.need })),
       curDiff: JSON.parse(JSON.stringify(curDiff)),
       levelPalette: levelPalette ? JSON.parse(JSON.stringify(levelPalette)) : null,
@@ -8698,6 +8934,12 @@ function restoreLevelPuzzle(sn){
   // 開局手牌：還原成 refillTray() 第一次發牌要取用的暫存（每次都產生全新物件，不共用快照本體）
   pendingOpeningHand = Array.isArray(sn.hand) ? sn.hand.map(_desPiece).filter(Boolean).map(p=>{ p.used = false; return p; }) : null;
   if(pendingOpeningHand && !pendingOpeningHand.length) pendingOpeningHand = null;
+  trapQueue = _sanQueue(sn.queue);   // ★ v167
+}
+/* ★ v167 陷阱手牌佇列的讀檔清洗：只收「三個合法 SHAPE_LIB 索引」的手 */
+function _sanQueue(q){
+  if(!Array.isArray(q)) return [];
+  return q.filter(h=> Array.isArray(h) && h.length===3 && h.every(i=> Number.isInteger(i) && i>=0 && i<SHAPE_LIB.length)).map(h=> h.slice());
 }
 /* 跳過此關：同一關連續失敗 SKIP_AFTER_FAILS 次後才開放。
    總監定案：看一支影片才能跳（自願式廣告）；跳過不給金幣、不給聯賽花朵，但關卡照樣前進。 */
